@@ -1,0 +1,14 @@
+# ==============================================================================
+# ROBOTS.TXT FOR INTERIOR AUTOMATE (https://interiorautomate.com)
+# ==============================================================================
+User-agent: *
+Allow: /
+
+# Exclude private backend, application and data endpoints
+Disallow: /data/
+Disallow: /api.php
+Disallow: /app
+Disallow: /thank-you
+
+# Official XML Sitemap for Search Engines
+Sitemap: https://interiorautomate.com/sitemap.xml

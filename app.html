@@ -1,0 +1,2553 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Studio Cloud Workspace — Interior Automate</title>
+  <meta name="description" content="Interior Automate Studio Workspace & Quotation Generator. Automate modular interior estimates, manage client CRM pipelines, and generate professional PDF quotations.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://interiorautomate.com/app">
+
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=3.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=3.0">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3.0">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/style.min.css?v=3.2">
+</head>
+
+<body class="app-body" data-theme="light">
+
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div class="toast-container" id="toastContainer"></div>
+
+    <!-- CUSTOM IN-APP CONFIRMATION MODAL -->
+  <div class="doc-modal-overlay" id="customConfirmModal">
+    <div class="confirm-modal-box" style="max-width: 440px; width: calc(100% - 2rem); margin: auto; padding: 2.25rem 2rem; text-align: center; border-radius: 16px;">
+      <div class="confirm-icon-circle" id="confirmIcon">⚠️</div>
+      <h3 class="confirm-title" id="confirmTitle">Confirm Action</h3>
+      <p class="confirm-desc" id="confirmMessage">Are you sure you want to proceed?</p>
+      <div class="confirm-actions" style="display: flex; gap: 0.85rem; justify-content: center; align-items: center;">
+        <button class="btn btn-outline" id="confirmCancelBtn" style="min-width: 120px;">Cancel</button>
+        <button class="btn btn-gold" id="confirmAcceptBtn" style="min-width: 120px;">Yes, Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-wrapper" id="pageAdmin">
+
+    <div class="admin-view-wrap" style="max-width: 1300px; margin: 0 auto; padding: 2rem 1.5rem;">
+      <!-- ADMIN HEADER BAR -->
+      <div class="admin-header-bar" style="background: var(--bg-surface); padding: 1.75rem; border-radius: var(--radius-md); border: 1px solid var(--border-light); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04); margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem;">
+        <div>
+          <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.35rem; flex-wrap: wrap;">
+            <span class="badge badge-gold" style="font-size: 0.75rem; padding: 0.35rem 0.75rem;">👑 SUPER ADMIN MASTER CONTROL</span>
+            <span style="font-size: 0.75rem; color: #10B981; font-weight: 800;">● System 100% Operational</span>
+            <span style="font-size: 0.75rem; color: var(--text-secondary);">Master ID: <strong style="color: var(--text-primary);" id="adminUserEmailDisplay">adminfenilpatel@gmail.com</strong></span>
+          </div>
+          <h2 style="font-family: var(--font-serif); font-size: 2.2rem; font-weight: 800; color: var(--text-primary); margin: 0.25rem 0;">
+            Platform Control & License Management
+          </h2>
+          <p style="font-size: 0.825rem; color: var(--text-secondary); margin: 0;">
+            Approve onboarding applications, review active studio licenses, and monitor global platform metrics.
+          </p>
+        </div>
+
+        <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
+          <button class="btn btn-outline btn-sm" onclick="goToLandingPage()">
+            <span>🌐 View Public Site</span>
+          </button>
+          <button class="btn btn-danger btn-sm" onclick="handleLogout()">
+            <span>🚪 Sign Out</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ADMIN KPIS (4-COLUMN HIGH-IMPACT METRICS) -->
+      <div class="admin-kpi-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; margin-bottom: 2rem;">
+        <div class="admin-card" style="border-top: 4px solid #10B981; background: var(--bg-surface); padding: 1.5rem; border-radius: var(--radius-md); box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);">
+          <div class="metric-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+            <span class="metric-title" style="font-size: 0.75rem; font-weight: 800; color: var(--text-muted);">PAID ACTIVE STUDIOS</span>
+            <div class="metric-icon" style="background: rgba(16, 185, 129, 0.12); color: #059669; font-size: 1.1rem; width: 32px; height: 32px; border-radius: 6px; display: flex; align-items: center; justify-content: center;">✓</div>
+          </div>
+          <div class="metric-val" id="adminActiveCount" style="font-family: var(--font-serif); font-size: 2rem; font-weight: 800; color: #059669;">0</div>
+          <div class="metric-subtext" style="font-size: 0.75rem; color: var(--text-secondary);">Verified Studio Subscriptions</div>
+        </div>
+
+        <div class="admin-card" style="border-top: 4px solid #EF4444; background: var(--bg-surface); padding: 1.5rem; border-radius: var(--radius-md); box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);">
+          <div class="metric-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+            <span class="metric-title" style="font-size: 0.75rem; font-weight: 800; color: var(--text-muted);">EXPIRED / INACTIVE</span>
+            <div class="metric-icon" style="background: rgba(239, 68, 68, 0.12); color: #DC2626; font-size: 1.1rem; width: 32px; height: 32px; border-radius: 6px; display: flex; align-items: center; justify-content: center;">🚫</div>
+          </div>
+          <div class="metric-val" id="adminDeactivatedCount" style="font-family: var(--font-serif); font-size: 2rem; font-weight: 800; color: #DC2626;">0</div>
+          <div class="metric-subtext" style="font-size: 0.75rem; color: var(--text-secondary);">Licenses Over / Deactivated</div>
+        </div>
+
+        <div class="admin-card" style="border-top: 4px solid #B48C36; background: var(--bg-surface); padding: 1.5rem; border-radius: var(--radius-md); box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);">
+          <div class="metric-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+            <span class="metric-title" style="font-size: 0.75rem; font-weight: 800; color: var(--text-muted);">TOTAL PLATFORM QUOTES</span>
+            <div class="metric-icon" style="background: rgba(180, 140, 54, 0.12); color: #B48C36; font-size: 1.1rem; width: 32px; height: 32px; border-radius: 6px; display: flex; align-items: center; justify-content: center;">📄</div>
+          </div>
+          <div class="metric-val" id="adminQuotesCount" style="font-family: var(--font-serif); font-size: 2rem; font-weight: 800; color: #B48C36;">0</div>
+          <div class="metric-subtext" style="font-size: 0.75rem; color: var(--text-secondary);">Live Quotes in Database</div>
+        </div>
+
+        <div class="admin-card" style="border-top: 4px solid #3B82F6; background: var(--bg-surface); padding: 1.5rem; border-radius: var(--radius-md); box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);">
+          <div class="metric-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+            <span class="metric-title" style="font-size: 0.75rem; font-weight: 800; color: var(--text-muted);">TOTAL REVENUE</span>
+            <div class="metric-icon" style="background: rgba(59, 130, 246, 0.12); color: #2563EB; font-size: 1.1rem; width: 32px; height: 32px; border-radius: 6px; display: flex; align-items: center; justify-content: center;">💎</div>
+          </div>
+          <div class="metric-val" id="adminPipelineVal" style="font-family: var(--font-serif); font-size: 2rem; font-weight: 800; color: #2563EB;">₹ 0.00</div>
+          <div class="metric-subtext" style="font-size: 0.75rem; color: var(--text-secondary);">Total Subscription Earnings</div>
+        </div>
+      </div>
+
+      <!-- SECTION 1: 🏢 VERIFIED ACTIVE STUDIOS & LICENSES -->
+      <div class="admin-section-card" style="border-top: 4px solid #10B981;">
+        <div class="dash-card-header" style="margin-bottom: 1.25rem;">
+          <div>
+            <span class="badge badge-approved" style="margin-bottom: 0.25rem;">VERIFIED TENANTS</span>
+            <h2 class="dash-card-title" style="font-size: 1.5rem;">Approved Active Studios & Licenses</h2>
+            <p style="font-size: 0.8rem; color: var(--text-secondary);">Directory of all verified studios operating on Interior Automate.</p>
+          </div>
+        </div>
+        <div class="table-wrapper" style="overflow-x: auto;">
+          <table class="app-data-table" style="width: 100%;">
+            <thead>
+              <tr>
+                <th>STUDIO & OWNER</th>
+                <th>EMAIL & PHONE</th>
+                <th>CURRENT ACTIVE PLAN</th>
+                <th>PURCHASES & TOTAL PAID</th>
+                <th>VALIDITY & EXPIRY</th>
+                <th>STATUS</th>
+                <th>ACTIONS</th>
+              </tr>
+            </thead>
+            <tbody id="adminApprovedStudiosBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SECTION 2: 📬 PUBLIC WEBSITE CONTACT INQUIRIES -->
+      <div class="admin-section-card" style="border-top: 4px solid #3B82F6;">
+        <div class="dash-card-header" style="margin-bottom: 1.25rem;">
+          <div>
+            <span class="badge badge-gold" style="margin-bottom: 0.25rem;">PUBLIC INQUIRIES</span>
+            <h2 class="dash-card-title" style="font-size: 1.5rem;">Landing Page Contact Inquiries & Studio Leads</h2>
+            <p style="font-size: 0.8rem; color: var(--text-secondary);">Direct inquiries received via public landing page Contact form.</p>
+          </div>
+          <span class="badge badge-gold" id="adminInquiriesBadge">0 INQUIRIES</span>
+        </div>
+        <div class="table-wrapper" style="overflow-x: auto;">
+          <table class="app-data-table" style="width: 100%;">
+            <thead>
+              <tr>
+                <th>DATE</th>
+                <th>NAME</th>
+                <th>STUDIO</th>
+                <th>EMAIL</th>
+                <th>PHONE</th>
+                <th>CITY</th>
+                <th>REQUIREMENT</th>
+                <th>MESSAGE</th>
+                <th>ACTION</th>
+              </tr>
+            </thead>
+            <tbody id="adminContactInquiriesBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SECTION 3: 💬 USER FEEDBACK & SUGGESTIONS -->
+      <div class="admin-section-card" style="border-top: 4px solid #8B5CF6; margin-top: 2rem;">
+        <div class="dash-card-header" style="margin-bottom: 1.25rem;">
+          <div>
+            <span class="badge badge-gold" style="margin-bottom: 0.25rem;">USER FEEDBACK</span>
+            <h2 class="dash-card-title" style="font-size: 1.5rem;">Feedback, Suggestions & Feature Requests</h2>
+            <p style="font-size: 0.8rem; color: var(--text-secondary);">Submissions received via public feedback and suggestion forms.</p>
+          </div>
+          <span class="badge badge-gold" id="adminFeedbackBadge">0 FEEDBACK</span>
+        </div>
+        <div class="table-wrapper" style="overflow-x: auto;">
+          <table class="app-data-table" style="width: 100%;">
+            <thead>
+              <tr>
+                <th>DATE</th>
+                <th>NAME</th>
+                <th>EMAIL</th>
+                <th>PHONE</th>
+                <th>TYPE</th>
+                <th>MESSAGE</th>
+                <th>ACTION</th>
+              </tr>
+            </thead>
+            <tbody id="adminFeedbackBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ==========================================================================
+       PAGE 3: STUDIO WORKSPACE APPLICATION
+       ========================================================================== -->
+  <div class="workspace-layout active" id="pageWorkspace">
+
+    <!-- SIDEBAR MOBILE BACKDROP -->
+    <div class="sidebar-mobile-backdrop" id="sidebarMobileBackdrop" onclick="closeMobileSidebar()"></div>
+
+    <!-- APP SIDEBAR -->
+    <aside class="app-sidebar no-print" id="appSidebar">
+
+      <!-- BRAND LOGO BOX -->
+      <div class="sidebar-brand-box">
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+          <a href="#" class="brand-logo-wrap" onclick="switchView('dashboard'); closeMobileSidebar(); return false;">
+          <div class="brand-icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+          </div>
+          <div class="brand-title-text">
+            <span class="brand-name-main">Interior <span>Automate</span></span>
+            <span class="brand-tagline-sub">Studio Operating System</span>
+          </div>
+        </a>
+        <button type="button" class="sidebar-mobile-close-btn" onclick="closeMobileSidebar()" aria-label="Close Sidebar">&times;</button>
+        </div>
+
+        <!-- ACTIVE STUDIO BADGE -->
+        <div class="sidebar-active-studio" onclick="switchView('studio-profile')" title="Click to configure Studio Profile">
+          <div class="studio-badge-left">
+            <span class="studio-dot"></span>
+            <span class="studio-name-display" id="sidebarStudioNameDisplay">STUDIO WORKSPACE</span>
+          </div>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--accent-gold);">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+          </svg>
+        </div>
+      </div>
+
+            <!-- SIDEBAR MENU -->
+      <ul class="sidebar-menu">
+        <li class="menu-category-label">📊 CORE STUDIO</li>
+
+        <li>
+          <a href="#" class="menu-item-link active" data-view="dashboard" onclick="switchView('dashboard'); return false;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>Studio Dashboard</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="#" class="menu-item-link" data-view="leads" onclick="switchView('leads'); return false;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+            <span>Leads & Client CRM</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="#" class="menu-item-link" data-view="quotations" onclick="switchView('quotations'); return false;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+            <span>Smart Quotations</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="#" class="menu-item-link" data-view="milestones" onclick="switchView('milestones'); return false;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span>Milestones & Payments</span>
+          </a>
+        </li>
+
+        <li class="menu-category-label" style="margin-top: 0.85rem;">🛋️ DESIGN & ESTIMATION</li>
+
+        <li>
+          <a href="#" class="menu-item-link" data-view="editor" onclick="switchView('editor'); return false;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+            </svg>
+            <span>Quotation Builder</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="#" class="menu-item-link" data-view="templates" onclick="switchView('templates'); return false;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+            <span>BHK Packages</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="#" class="menu-item-link" data-view="decor" onclick="switchView('decor'); return false;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+            </svg>
+            <span>Decor Catalog</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="#" class="menu-item-link" data-view="materials" onclick="switchView('materials'); return false;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+              <line x1="9" y1="9" x2="9.01" y2="9"></line>
+              <line x1="15" y1="9" x2="15.01" y2="9"></line>
+            </svg>
+            <span>Finish Materials</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="#" class="menu-item-link" data-view="scope-master" onclick="switchView('scope-master'); return false;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            <span>Scope of Work & Don'ts</span>
+          </a>
+        </li>
+
+        <li class="menu-category-label" style="margin-top: 0.85rem;">🏷️ MARKETING & AI</li>
+
+        <li>
+          <a href="#" class="menu-item-link" data-view="offers" onclick="switchView('offers'); return false;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+              <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            </svg>
+            <span>Offers & Discounts</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="#" class="menu-item-link" onclick="toggleAIDrawer(); return false;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+            <span>Automate AI Assistant</span>
+          </a>
+        </li>
+
+        <li class="menu-category-label" style="margin-top: 0.85rem;">⚙️ STUDIO SETTINGS</li>
+
+        <li>
+          <a href="#" class="menu-item-link" data-view="studio-profile" onclick="switchView('studio-profile'); return false;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            <span>Studio Profile</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="#" class="menu-item-link" data-view="pricing" onclick="switchView('pricing'); return false;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <line x1="12" y1="1" x2="12" y2="23"></line>
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+            </svg>
+            <span>SaaS Pricing & Plans</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="#" class="menu-item-link" onclick="openBackupModal(); return false;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+              <polyline points="17 21 17 13 7 13 7 21"></polyline>
+              <polyline points="7 3 7 8 15 8"></polyline>
+            </svg>
+            <span>Backup & Cloud Sync</span>
+          </a>
+        </li>
+      </ul>
+
+      <!-- SIDEBAR FOOTER -->
+      <div class="sidebar-footer">
+        <div>
+          <div style="font-weight: 700; color: var(--accent-gold); font-size: 0.75rem;">Interior Automate</div>
+          <div style="font-size: 0.65rem; color: var(--text-inverse-muted);">Pro Studio Edition</div>
+        </div>
+        <div class="plan-badge" onclick="switchView('pricing')" title="Click to manage plan" id="sidebarPlanBadge" style="font-weight: 800; font-size: 0.7rem; padding: 0.2rem 0.6rem;">
+          <span>💎 DIAMOND</span>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- MAIN APP CONTAINER -->
+    <main class="app-main">
+
+      <!-- TOP WORKSPACE HEADER -->
+      <header class="app-header no-print">
+        <div class="header-left-group" style="display: flex; align-items: center; gap: 0.85rem;">
+          <button type="button" class="mobile-menu-btn" id="workspaceMobileToggleBtn" onclick="toggleMobileSidebar()" aria-label="Toggle Navigation Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <div class="header-title-group">
+            <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+              <h1 id="headerTitleText" style="margin: 0;">Studio Dashboard</h1>
+              <span class="badge badge-gold" id="headerUserPlanBadge" style="font-size: 0.75rem; font-weight: 800; padding: 0.2rem 0.6rem; border-radius: 9999px; letter-spacing: 0.5px;">💎 DIAMOND LIFETIME</span>
+            </div>
+            <p id="headerSubtitleText" style="margin: 2px 0 0 0;">Welcome to Interior Automate Studio Suite</p>
+          </div>
+        </div>
+
+        <div class="header-right-actions">
+          <button class="theme-toggle-btn" onclick="toggleTheme()" title="Toggle Light / Dark Mode">🌓</button>
+          <button class="btn btn-gold" onclick="openSmartQuoteModal()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+            <span>1-CLICK SMART QUOTE</span>
+          </button>
+          <button class="btn btn-primary" onclick="openCreateQuoteModal()">
+            <span>+ CUSTOM QUOTE</span>
+          </button>
+          <button class="btn btn-outline-gold" onclick="toggleAIDrawer()">
+            <span>🤖 ASK AI</span>
+          </button>
+          <button class="btn btn-outline btn-sm" onclick="handleLogout()" title="Log out of studio">
+            <span>🚪 Logout</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- CONTENT VIEWS -->
+      <div class="view-container">
+
+        <!-- VIEW 1: DASHBOARD -->
+        <div class="view-pane active" id="view-dashboard">
+
+          <!-- PROMINENT BIG BOLD ACTIVE PLAN VIP BANNER -->
+          <div class="user-active-plan-banner" style="background: linear-gradient(135deg, rgba(180, 140, 54, 0.18) 0%, rgba(16, 185, 129, 0.1) 100%); border: 1.5px solid var(--accent-gold); border-radius: var(--radius-md); padding: 1.35rem 1.75rem; margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.25rem; box-shadow: 0 6px 24px rgba(180, 140, 54, 0.12);">
+            <div>
+              <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.35rem;">
+                <span class="legal-status-dot"></span>
+                <span style="font-size: 0.725rem; font-weight: 800; color: #10B981; text-transform: uppercase; letter-spacing: 0.5px;" id="dashUserPlanExpiry">● ACTIVE • PERMANENT LIFETIME (NO EXPIRY)</span>
+              </div>
+              <div style="font-family: var(--font-serif); font-size: clamp(1.3rem, 2.5vw, 1.75rem); font-weight: 800; color: var(--accent-gold); letter-spacing: -0.5px; margin: 0.2rem 0;" id="dashUserPlanTitle">
+                💎 DIAMOND ROYAL PLAN — PERMANENT LIFETIME ACCESS
+              </div>
+              <div style="font-size: 0.85rem; color: var(--text-primary); line-height: 1.5;" id="dashUserPlanSubtitle">
+                Unlimited 3D Room Estimates • 18% GST Engine • WhatsApp CRM • No Expiry
+              </div>
+            </div>
+            <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
+              <button class="btn btn-outline-gold btn-sm" id="dashUserPlanBtn" onclick="switchView('pricing')" style="font-weight: 800; font-size: 0.8rem; padding: 0.6rem 1.15rem; border-width: 1.5px;">
+                <span>⚙️ Manage Subscription</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="saas-hero-banner">
+            <div class="hero-left">
+              <h2>Automate Your <span>Interior Studio</span> & Estimates</h2>
+              <p>Generate detailed room-by-room architectural quotations, track client payment milestones, manage leads in CRM pipeline, and export high-res PDF estimates in seconds.</p>
+            </div>
+            <div class="hero-actions">
+              <button class="btn btn-gold" onclick="openSmartQuoteModal()">
+                <span>⚡ 1-Click Smart Quotation</span>
+              </button>
+              <button class="btn btn-outline" onclick="switchView('leads')">
+                <span>View CRM Pipeline</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <div class="metric-header">
+                <span class="metric-title">ACTIVE CLIENT LEADS</span>
+                <div class="metric-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                  </svg>
+                </div>
+              </div>
+              <div class="metric-val" id="metricLeadsCount">0</div>
+              <div class="metric-subtext" style="display: flex; align-items: center; gap: 0.35rem;">
+                <span style="color: var(--accent-emerald); font-weight: 700;">▲ 85%</span> Conversion Rate
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-header">
+                <span class="metric-title">TOTAL QUOTATIONS</span>
+                <div class="metric-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  </svg>
+                </div>
+              </div>
+              <div class="metric-val" id="metricQuotesCount">2</div>
+              <div class="metric-subtext">Active Revisions: R0 / R1</div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-header">
+                <span class="metric-title">ESTIMATED PIPELINE VALUE</span>
+                <div class="metric-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <line x1="12" y1="1" x2="12" y2="23"></line>
+                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                  </svg>
+                </div>
+              </div>
+              <div class="metric-val" id="metricTotalValue">₹ 17.68 Lakhs</div>
+              <div class="metric-subtext">Including Material & Taxes</div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-header">
+                <span class="metric-title">COLLECTED PAYMENTS</span>
+                <div class="metric-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </div>
+              </div>
+              <div class="metric-val" id="metricCollectedValue">₹ 5.65 Lakhs</div>
+              <div class="metric-subtext">Milestone Stages 1 & 2</div>
+            </div>
+          </div>
+
+          <div class="dashboard-split-grid">
+            <div class="dash-card">
+              <div class="dash-card-header">
+                <h2 class="dash-card-title">Recent Client Leads</h2>
+                <button class="btn btn-outline btn-sm" onclick="switchView('leads')">View All CRM</button>
+              </div>
+              <div class="table-wrapper">
+                <table class="app-data-table">
+                  <thead>
+                    <tr>
+                      <th>CLIENT NAME</th>
+                      <th>PROJECT SCOPE</th>
+                      <th>PHONE</th>
+                      <th>STAGE</th>
+                      <th>ACTION</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dashRecentLeadsBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="dash-card">
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
+                <span class="badge badge-gold">ACTIVE STUDIO PROFILE</span>
+                <button class="btn btn-outline btn-xs" onclick="switchView('studio-profile')">Edit Profile</button>
+              </div>
+              <h3 style="font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700; color: var(--text-primary);" id="dashStudioName">STUDIO WORKSPACE</h3>
+              <p style="font-size: 0.775rem; color: var(--text-secondary); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700;" id="dashStudioTagline">INTERIOR DESIGN STUDIO</p>
+
+              <div style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border-light); font-size: 0.85rem; color: var(--text-primary); line-height: 1.6;">
+                <div><strong style="color: var(--accent-gold);">PRIMARY CLIENT:</strong> <span id="dashPrimaryClient">Client Name</span></div>
+                <div><strong style="color: var(--accent-gold);">LATEST ESTIMATE:</strong> <span id="dashLatestEstimate">GV-2026-089 (R0)</span></div>
+                <div><strong style="color: var(--accent-gold);">LOCATION:</strong> <span id="dashLocation">Ahmedabad, Gujarat</span></div>
+              </div>
+
+              <div style="display: flex; gap: 0.5rem; margin-top: 1.25rem;">
+                <button class="btn btn-gold" style="flex: 1;" id="dashViewEstimateBtn" onclick="openLatestOrSmartQuote()">
+                  VIEW ESTIMATE PDF
+                </button>
+                <button class="btn btn-outline" id="dashEditEstimateBtn" onclick="editLatestOrNewQuote()">
+                  EDIT
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- VIEW 2: LEADS & CRM -->
+        <div class="view-pane" id="view-leads">
+          <div class="dash-card-header" style="margin-bottom: 1.5rem;">
+            <div>
+              <h2 class="dash-card-title">Client Pipeline & Leads CRM</h2>
+              <p style="font-size: 0.8rem; color: var(--text-secondary);">Track incoming client inquiries, site visits, design stages, and closed proposals.</p>
+            </div>
+            <button class="btn btn-gold btn-sm" onclick="openNewLeadModal()">+ ADD NEW CLIENT LEAD</button>
+          </div>
+
+          <div class="crm-kanban-board" id="crmKanbanContainer"></div>
+
+          <div class="dash-card" style="margin-top: 2rem;">
+            <div class="dash-card-header">
+              <h3 class="dash-card-title">All Clients Master Record</h3>
+            </div>
+            <div class="table-wrapper">
+              <table class="app-data-table">
+                <thead>
+                  <tr>
+                    <th>LEAD ID</th>
+                    <th>CLIENT NAME</th>
+                    <th>PROJECT SCOPE</th>
+                    <th>PHONE / WHATSAPP</th>
+                    <th>LOCATION</th>
+                    <th>STAGE</th>
+                    <th>ACTIONS</th>
+                  </tr>
+                </thead>
+                <tbody id="leadsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW 3: QUOTATIONS LIST -->
+        <div class="view-pane" id="view-quotations">
+          <div class="dash-card-header" style="margin-bottom: 1.5rem;">
+            <div>
+              <h2 class="dash-card-title">Studio Quotations & Proposals</h2>
+              <p style="font-size: 0.8rem; color: var(--text-secondary);">Generate, revise, duplicate, and export detailed room-wise architectural estimates.</p>
+            </div>
+            <div style="display: flex; gap: 0.75rem;">
+              <button class="btn btn-gold btn-sm" onclick="openSmartQuoteModal()">⚡ 1-CLICK SMART QUOTE</button>
+              <button class="btn btn-primary btn-sm" onclick="openCreateQuoteModal()">+ CUSTOM ESTIMATE</button>
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="app-data-table">
+              <thead>
+                <tr>
+                  <th>REF NO.</th>
+                  <th>CLIENT & ADDRESS</th>
+                  <th>DATE</th>
+                  <th>REVISION</th>
+                  <th>STATUS</th>
+                  <th>GRAND TOTAL</th>
+                  <th>ACTIONS</th>
+                </tr>
+              </thead>
+              <tbody id="allQuotesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- VIEW 4: BUILDER / EDITOR WITH COUPON APPLICATION -->
+        <div class="view-pane" id="view-editor">
+          <div class="editor-header-bar">
+            <div>
+              <span class="badge badge-gold" style="margin-bottom: 0.25rem;">LIVE ESTIMATE ENGINE</span>
+              <h2 style="font-family: var(--font-serif); font-size: 1.6rem; font-weight: 600;" id="editorHeading">Build & Edit Proposal</h2>
+            </div>
+            <div style="display: flex; gap: 0.75rem; align-items: center;">
+              <button class="btn btn-outline btn-sm" onclick="openQuotationModal(currentEditQuoteId)">
+                <span>VIEW REPORT (PREVIEW)</span>
+              </button>
+              <button class="btn btn-gold btn-sm" onclick="openQuotationModal(currentEditQuoteId)">
+                <span>EXPORT / PRINT PDF</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="dash-card" style="margin-bottom: 1.5rem;">
+            <div class="modal-form-grid">
+              <div class="form-group">
+                <label class="form-label">CLIENT NAME</label>
+                <input type="text" id="editClientName" class="form-control" value="GRENCY PATEL"
+                  oninput="updateQuoteMetadata('client', this.value)">
+              </div>
+              <div class="form-group">
+                <label class="form-label">PHONE NUMBER</label>
+                <input type="text" id="editPhone" class="form-control" value="+91 98765 43210"
+                  oninput="updateQuoteMetadata('phone', this.value)">
+              </div>
+              <div class="form-group">
+                <label class="form-label">DATE</label>
+                <input type="date" id="editDate" class="form-control" value="2026-07-19"
+                  onchange="updateQuoteMetadata('date', this.value)">
+              </div>
+              <div class="form-group">
+                <label class="form-label">REVISION CODE</label>
+                <input type="text" id="editRevision" class="form-control" value="R0"
+                  oninput="updateQuoteMetadata('revision', this.value)">
+              </div>
+              <div class="form-group full-width">
+                <label class="form-label">PROJECT ADDRESS / LOCATION</label>
+                <input type="text" id="editAddress" class="form-control" value="Shilaj, Ahmedabad, Flat3 11-12"
+                  oninput="updateQuoteMetadata('address', this.value)">
+              </div>
+            </div>
+          </div>
+
+          <!-- COUPON APPLICATION BOX -->
+          <div class="coupon-apply-card">
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+              <span style="font-size: 1.25rem;">🏷️</span>
+              <div>
+                <strong style="font-size: 0.85rem; color: var(--text-primary);">Apply Studio Discount / Offer Coupon:</strong>
+                <div style="font-size: 0.75rem; color: var(--text-secondary);">Select a promo offer to deduct from final proposal total</div>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+              <select id="quoteCouponSelector" class="form-control" style="width: auto; font-weight: 700;" onchange="applyCouponToActiveQuote(this.value)">
+                <option value="">-- No Coupon Applied --</option>
+              </select>
+              <span id="appliedCouponBadge" class="badge badge-approved" style="display: none;">SAVED</span>
+            </div>
+          </div>
+
+          <!-- GST 18% TAX CONFIGURATION CARD -->
+          <div class="dash-card" style="margin-bottom: 1.5rem; background: var(--bg-surface);">
+            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+              <div style="display: flex; align-items: center; gap: 0.85rem;">
+                <div style="width: 40px; height: 40px; border-radius: var(--radius-sm); background: rgba(180, 140, 54, 0.12); color: var(--accent-gold); display: flex; align-items: center; justify-content: center; font-size: 1.25rem; font-weight: 800;">₹</div>
+                <div>
+                  <strong style="font-size: 0.9rem; color: var(--text-primary);">GST 18% (Tax Invoice Mode)</strong>
+                  <div style="font-size: 0.775rem; color: var(--text-secondary);">Include 18% GST (9% CGST + 9% SGST) in the official proposal total & PDF breakdown</div>
+                </div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 0.75rem;">
+                <label class="switch-toggle">
+                  <input type="checkbox" id="quoteGSTToggle" onchange="toggleQuoteGST(this.checked)">
+                  <span class="slider round"></span>
+                </label>
+                <span id="gstStatusLabel" style="font-size: 0.8rem; font-weight: 800; color: var(--text-muted);">GST EXEMPTED (0%)</span>
+              </div>
+            </div>
+            <div id="quoteLiveGSTSummary" style="margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid var(--border-light); display: none; justify-content: space-between; font-size: 0.825rem; flex-wrap: wrap; gap: 0.5rem;">
+              <span>Subtotal: <strong id="gstLiveSubtotal">₹ 0</strong></span>
+              <span style="color: var(--accent-gold);">+ 18% GST (CGST 9% + SGST 9%): <strong id="gstLiveTaxAmt">₹ 0</strong></span>
+              <span>Grand Total: <strong id="gstLiveGrandTotal" style="color: var(--accent-emerald);">₹ 0</strong></span>
+            </div>
+          </div>
+
+          <!-- INCLUSIONS & EXCLUSIONS (SCOPE OF WORK & DON'TS) -->
+          <div class="dash-card" style="margin-bottom: 1.5rem;">
+            <div class="dash-card-header" style="margin-bottom: 1rem;">
+              <div>
+                <span class="badge badge-gold" style="margin-bottom: 0.25rem;">CONTRACTUAL SPECIFICATIONS</span>
+                <h3 class="dash-card-title">Scope of Work (Inclusions) & Exclusions (Don'ts)</h3>
+                <p style="font-size: 0.8rem; color: var(--text-secondary);">Define what is included in this estimate and what is excluded. These will print on the official PDF report.</p>
+              </div>
+              <button type="button" class="btn btn-outline btn-xs" onclick="resetQuoteScopeDefaults()">🔄 Load Studio Defaults</button>
+            </div>
+
+            <!-- 1-CLICK QUICK CLAUSE CHIPS -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-bottom: 1rem;">
+              <div>
+                <div style="font-size: 0.7rem; font-weight: 800; color: #166534; margin-bottom: 0.35rem;">QUICK ADD TO INCLUSIONS:</div>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.35rem;">
+                  <button type="button" class="btn btn-outline btn-xs" onclick="appendClauseToActiveQuote('inc', '• 3D Architectural Photorealistic Renders & 2D Working Drawings')">+ 3D Renders</button>
+                  <button type="button" class="btn btn-outline btn-xs" onclick="appendClauseToActiveQuote('inc', '• IS:710 Marine Grade Plywood & 1mm Textured Laminates')">+ Marine Ply</button>
+                  <button type="button" class="btn btn-outline btn-xs" onclick="appendClauseToActiveQuote('inc', '• Gypsum False Ceiling with Concealed LED Cove Grooves')">+ False Ceiling</button>
+                  <button type="button" class="btn btn-outline btn-xs" onclick="appendClauseToActiveQuote('inc', '• Asian Paints Royale Luxury Emulsion Paint Finish')">+ Royale Paint</button>
+                  <button type="button" class="btn btn-outline btn-xs" onclick="appendClauseToActiveQuote('inc', '• Dedicated On-Site Project Architect Supervision & Deep Cleaning')">+ Supervisor</button>
+                </div>
+              </div>
+
+              <div>
+                <div style="font-size: 0.7rem; font-weight: 800; color: #991B1B; margin-bottom: 0.35rem;">QUICK ADD TO EXCLUSIONS (DON'TS):</div>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.35rem;">
+                  <button type="button" class="btn btn-outline btn-xs" onclick="appendClauseToActiveQuote('exc', '• Major Structural Demolition, Column Chipping or RCC Alterations')">+ RCC Demolition</button>
+                  <button type="button" class="btn btn-outline btn-xs" onclick="appendClauseToActiveQuote('exc', '• Loose Soft Furnishings (Curtains, Rugs, Loose Mattresses & Artifacts)')">+ Curtains/Mattress</button>
+                  <button type="button" class="btn btn-outline btn-xs" onclick="appendClauseToActiveQuote('exc', '• Direct Electronic White Goods & Kitchen Appliances (TV, Refrigerator, Chimney)')">+ White Goods</button>
+                  <button type="button" class="btn btn-outline btn-xs" onclick="appendClauseToActiveQuote('exc', '• Society NOC Approvals, Gas Pipeline & Government Meter Fees')">+ Society/Govt Fees</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="modal-form-grid">
+              <div class="form-group">
+                <label class="form-label" style="color: #166534; font-weight: 800;">✓ SCOPE OF WORK INCLUDED (WHAT WE DO)</label>
+                <textarea id="editScopeInclusions" class="form-control" rows="6" placeholder="• 3D Architectural Photorealistic Renders&#10;• Complete Modular Joinery & Carpentry&#10;• Royale Luxury Emulsion Paint & Polish&#10;• False Ceiling with Concealed LED Grooves&#10;• Dedicated Site Supervisor & Deep Cleaning" oninput="updateQuoteMetadata('scopeInclusions', this.value)"></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label" style="color: #991B1B; font-weight: 800;">✗ OUT OF SCOPE / EXCLUSIONS (DON'TS / CLIENT SCOPE)</label>
+                <textarea id="editScopeExclusions" class="form-control" rows="6" placeholder="• Major Structural Demolition or RCC Column Alterations&#10;• Loose Soft Furnishings, Curtains, Rugs & Mattresses&#10;• Direct Electronic Kitchen Appliances (TV, Refrigerator, Chimney)&#10;• Society NOC, Municipal / Government Meter Approval Fees&#10;• Civil Alterations Outside Demarcated Flat Boundary" oninput="updateQuoteMetadata('scopeExclusions', this.value)"></textarea>
+              </div>
+            </div>
+          </div>
+
+
+          <div id="builderSectionsContainer"></div>
+
+          <div style="margin-top: 1.5rem; display: flex; justify-content: space-between;">
+            <button class="btn btn-outline" onclick="addSectionToQuote()">+ ADD NEW ROOM SECTION</button>
+            <button class="btn btn-gold" onclick="openQuotationModal(currentEditQuoteId)">SAVE & VIEW OFFICIAL ESTIMATE</button>
+          </div>
+        </div>
+
+        <!-- VIEW 5: MILESTONES & PAYMENTS -->
+        <div class="view-pane" id="view-milestones">
+          <!-- PORTFOLIO COLLECTION OVERVIEW ANALYTICS -->
+          <div class="analytics-summary-box">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; flex-wrap: wrap; gap: 1rem;">
+              <div>
+                <span class="badge badge-gold">STUDIO CASHFLOW & RECEIVABLES</span>
+                <h3 style="font-family: var(--font-serif); font-size: 1.4rem; font-weight: 600; margin-top: 0.35rem; color: var(--text-primary);">Overall Collection Health</h3>
+              </div>
+              <div style="display: flex; align-items: center; gap: 1.5rem;">
+                <select id="milestoneQuoteSelector" class="form-control" style="width: auto; font-weight: 700; display: none;" onchange="renderMilestoneTracker(this.value)"></select>
+                <div style="text-align: right;">
+                  <div style="font-size: 0.68rem; color: var(--text-muted); font-weight: 800; letter-spacing: 0.05em;">COLLECTION RATE</div>
+                  <div style="font-size: 1.5rem; font-weight: 800; color: var(--accent-emerald); line-height: 1;" id="analyticsCollectionRate">0.0%</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- VISUAL PROGRESS BAR -->
+            <div class="progress-bar-container">
+              <div class="progress-bar-fill" id="analyticsProgressBar" style="width: 0%;"></div>
+            </div>
+
+            <!-- 3 MODERN KPI CARDS -->
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 1.25rem;">
+              <div class="analytics-kpi-card kpi-total">
+                <div style="font-size: 0.68rem; font-weight: 800; letter-spacing: 0.06em; color: var(--text-muted);">TOTAL ESTIMATED PORTFOLIO</div>
+                <div style="font-size: 1.45rem; font-weight: 800; color: var(--text-primary); margin-top: 0.25rem;" id="analyticsTotalPortfolio">₹ 0.00 Lakhs</div>
+              </div>
+              <div class="analytics-kpi-card kpi-collected">
+                <div style="font-size: 0.68rem; font-weight: 800; letter-spacing: 0.06em; color: var(--accent-emerald);">TOTAL RECEIVED (COLLECTED)</div>
+                <div style="font-size: 1.45rem; font-weight: 800; color: var(--accent-emerald); margin-top: 0.25rem;" id="analyticsTotalCollected">₹ 0.00 Lakhs</div>
+              </div>
+              <div class="analytics-kpi-card kpi-pending">
+                <div style="font-size: 0.68rem; font-weight: 800; letter-spacing: 0.06em; color: #EF4444;">PENDING RECEIVABLES</div>
+                <div style="font-size: 1.45rem; font-weight: 800; color: #EF4444; margin-top: 0.25rem;" id="analyticsTotalPending">₹ 0.00 Lakhs</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ACTIVE PROJECT MILESTONES -->
+          <div class="dash-card" id="milestoneTrackerContent"></div>
+        </div>
+
+        <!-- VIEW 6: BHK TEMPLATES (WITH ADD / EDIT / DELETE) -->
+        <div class="view-pane" id="view-templates">
+          <div class="dash-card-header" style="margin-bottom: 1.5rem;">
+            <div>
+              <h2 class="dash-card-title">Pre-configured Architectural Templates</h2>
+              <p style="font-size: 0.8rem; color: var(--text-secondary);">Add, edit, or customize standard room scopes and price templates.</p>
+            </div>
+            <button class="btn btn-gold btn-sm" onclick="openAddTemplateModal()">+ ADD NEW BHK TEMPLATE</button>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;" id="templatesGridContainer"></div>
+        </div>
+
+        <!-- VIEW 7: DECOR CATALOG (WITH ADD / EDIT / DELETE) -->
+        <div class="view-pane" id="view-decor">
+          <div class="dash-card-header" style="margin-bottom: 1.5rem;">
+            <div>
+              <h2 class="dash-card-title">Decor & Furniture Master Rates Catalog</h2>
+              <p style="font-size: 0.8rem; color: var(--text-secondary);">Manage unit rates for cabinetry, doors, wardrobes, beds, and false ceiling.</p>
+            </div>
+            <button class="btn btn-gold btn-sm" onclick="openAddDecorModal()">+ ADD DECOR ITEM</button>
+          </div>
+          <div class="table-wrapper">
+            <table class="app-data-table">
+              <thead>
+                <tr>
+                  <th>ITEM NAME</th>
+                  <th>CATEGORY</th>
+                  <th>PRICING TYPE</th>
+                  <th>RATE (₹)</th>
+                  <th>ACTIONS</th>
+                </tr>
+              </thead>
+              <tbody id="decorTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- VIEW 8: FINISH MATERIALS (WITH ADD / EDIT / DELETE) -->
+        <div class="view-pane" id="view-materials">
+          <div class="dash-card-header" style="margin-bottom: 1.5rem;">
+            <div>
+              <h2 class="dash-card-title">Finish Materials & Brand Specification Matrix</h2>
+              <p style="font-size: 0.8rem; color: var(--text-secondary);">Manage approved material brands, marine plywood grades, hardware, and paint specifications.</p>
+            </div>
+            <button class="btn btn-gold btn-sm" onclick="openAddMaterialModal()">+ ADD FINISH MATERIAL</button>
+          </div>
+          <div id="finishMaterialsContainer"></div>
+        </div>
+
+                <!-- VIEW 8B: SCOPE OF WORK & DON'TS MASTER -->
+        <div class="view-pane" id="view-scope-master">
+          <div class="dash-card-header" style="margin-bottom: 1.5rem;">
+            <div>
+              <span class="badge badge-gold" style="margin-bottom: 0.35rem;">CONTRACTUAL SPECIFICATIONS MASTER</span>
+              <h2 class="dash-card-title">Scope of Work (Inclusions) & Exclusions (Don'ts) Master</h2>
+              <p style="font-size: 0.8rem; color: var(--text-secondary);">Set your studio's global default contractual clauses. These clauses automatically load into all new client estimates and print on official PDF proposals.</p>
+            </div>
+            <button class="btn btn-gold btn-sm" onclick="saveGlobalScopeMasterDefaults()">💾 SAVE STUDIO SCOPE DEFAULTS</button>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+            <!-- INCLUSIONS MASTER CARD -->
+            <div class="dash-card" style="border-top: 4px solid #10B981;">
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                  <span style="font-size: 1.25rem;">✅</span>
+                  <div>
+                    <h3 style="font-size: 1.1rem; font-weight: 800; color: #166534;">Scope of Work (Inclusions Master)</h3>
+                    <div style="font-size: 0.75rem; color: var(--text-secondary);">Standard architectural specifications & trades provided by default</div>
+                  </div>
+                </div>
+              </div>
+
+              <textarea id="globalMasterInclusions" class="form-control" rows="9" style="font-family: var(--font-sans); font-size: 0.825rem; line-height: 1.6;"></textarea>
+
+              <div style="margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid var(--border-light);">
+                <div style="font-size: 0.7rem; font-weight: 800; color: var(--text-secondary); margin-bottom: 0.5rem;">CLICK TO INSERT STANDARD INCLUSION CLAUSES:</div>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.4rem;">
+                  <button type="button" class="btn btn-outline btn-xs" onclick="insertClauseToGlobalScope('inc', '• 3D Architectural Photorealistic Concept Renders & Layout Drawings')">+ 3D Renders</button>
+                  <button type="button" class="btn btn-outline btn-xs" onclick="insertClauseToGlobalScope('inc', '• Custom Modular Joinery using IS:710 BWP Marine Plywood')">+ Marine Plywood</button>
+                  <button type="button" class="btn btn-outline btn-xs" onclick="insertClauseToGlobalScope('inc', '• Premium 1mm High-Gloss & Textured Laminates on all External Facets')">+ 1mm Laminate</button>
+                  <button type="button" class="btn btn-outline btn-xs" onclick="insertClauseToGlobalScope('inc', '• False Ceiling Layout with Concealed LED Cove Grooves & Gypsum Plastering')">+ False Ceiling</button>
+                  <button type="button" class="btn btn-outline btn-xs" onclick="insertClauseToGlobalScope('inc', '• Asian Paints Royale Luxury Emulsion Paint finish on all interior walls')">+ Royale Paint</button>
+                  <button type="button" class="btn btn-outline btn-xs" onclick="insertClauseToGlobalScope('inc', '• Soft-Close Hydraulic Hinges & Telescopic Drawer Channels (Hettich/Hafele)')">+ Soft-Close Hardware</button>
+                  <button type="button" class="btn btn-outline btn-xs" onclick="insertClauseToGlobalScope('inc', '• Dedicated On-Site Project Architect Supervision & Post-Completion Deep Cleaning')">+ Deep Cleaning</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- EXCLUSIONS (DON'TS) MASTER CARD -->
+            <div class="dash-card" style="border-top: 4px solid #EF4444;">
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                  <span style="font-size: 1.25rem;">❌</span>
+                  <div>
+                    <h3 style="font-size: 1.1rem; font-weight: 800; color: #991B1B;">Out of Scope / Exclusions (Don'ts Master)</h3>
+                    <div style="font-size: 0.75rem; color: var(--text-secondary);">Items and works explicitly excluded from standard quotation</div>
+                  </div>
+                </div>
+              </div>
+
+              <textarea id="globalMasterExclusions" class="form-control" rows="9" style="font-family: var(--font-sans); font-size: 0.825rem; line-height: 1.6;"></textarea>
+
+              <div style="margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid var(--border-light);">
+                <div style="font-size: 0.7rem; font-weight: 800; color: var(--text-secondary); margin-bottom: 0.5rem;">CLICK TO INSERT STANDARD EXCLUSION CLAUSES:</div>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.4rem;">
+                  <button type="button" class="btn btn-outline btn-xs" onclick="insertClauseToGlobalScope('exc', '• Major Structural Demolition, Column/Beam Chipping or RCC Alterations')">+ Structural RCC</button>
+                  <button type="button" class="btn btn-outline btn-xs" onclick="insertClauseToGlobalScope('exc', '• Loose Decorative Soft Furnishings (Curtains, Rugs, Loose Mattresses & Artifacts)')">+ Loose Curtains/Mattress</button>
+                  <button type="button" class="btn btn-outline btn-xs" onclick="insertClauseToGlobalScope('exc', '• Direct Electronic White Goods & Kitchen Appliances (TV, Refrigerator, Dishwasher, Chimney)')">+ Kitchen Appliances</button>
+                  <button type="button" class="btn btn-outline btn-xs" onclick="insertClauseToGlobalScope('exc', '• Society NOC Approvals, Gas Pipeline Relocation & Government Meter Application Fees')">+ Society/Meter Fees</button>
+                  <button type="button" class="btn btn-outline btn-xs" onclick="insertClauseToGlobalScope('exc', '• Any Civil Alterations, Balcony Extensions or Waterproofing outside the flat boundary')">+ External Civil Works</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ACTIVE QUOTATION SCOPES TABLE -->
+          <div class="dash-card">
+            <div class="dash-card-header">
+              <h3 class="dash-card-title">Active Quotation Scopes & Customizations</h3>
+              <button class="btn btn-outline btn-sm" onclick="switchView('quotes')">View All Quotations</button>
+            </div>
+            <div class="table-wrapper">
+              <table class="app-data-table">
+                <thead>
+                  <tr>
+                    <th>QUOTE REF</th>
+                    <th>CLIENT NAME</th>
+                    <th>SCOPE STATUS</th>
+                    <th>GST 18%</th>
+                    <th>ACTION</th>
+                  </tr>
+                </thead>
+                <tbody id="scopeMasterQuotesTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW 9: OFFERS & DISCOUNTS (WITH ADD / EDIT / DELETE) -->
+        <div class="view-pane" id="view-offers">
+          <div class="dash-card-header" style="margin-bottom: 1.5rem;">
+            <div>
+              <h2 class="dash-card-title">Studio Offers & Client Promo Coupons</h2>
+              <p style="font-size: 0.8rem; color: var(--text-secondary);">Create and manage discount codes applicable inside the Quotation Builder.</p>
+            </div>
+            <button class="btn btn-gold btn-sm" onclick="openAddOfferModal()">+ ADD PROMO OFFER</button>
+          </div>
+          <div id="offersContainer"></div>
+        </div>
+
+                <!-- VIEW 10: STUDIO PROFILE & BRANDING -->
+        <div class="view-pane" id="view-studio-profile">
+          <div class="dash-card-header" style="margin-bottom: 1.5rem;">
+            <div>
+              <span class="badge badge-gold" style="margin-bottom: 0.35rem;">WHITE-LABEL STUDIO BRANDING</span>
+              <h2 class="dash-card-title">Studio Profile & Architectural Identity</h2>
+              <p style="font-size: 0.8rem; color: var(--text-secondary);">These official studio details, brand logo, and digital signature will automatically embed on all client proposals, invoices, and PDF reports.</p>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; align-items: start;">
+            <!-- LEFT COLUMN: STUDIO DETAILS & WORKSPACE MANAGEMENT -->
+            <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                            <!-- ACTIVE PLAN & LICENSE INFO CARD -->
+              <div class="dash-card" style="border: 1.5px solid var(--accent-gold-border); background: linear-gradient(135deg, rgba(180, 140, 54, 0.06) 0%, rgba(16, 185, 129, 0.04) 100%);">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                  <div>
+                    <span class="badge badge-gold" id="profilePlanBadge" style="margin-bottom: 0.35rem; font-size: 0.75rem;">🎁 FREE TRIAL PASS</span>
+                    <h3 id="profilePlanTitle" style="font-family: var(--font-serif); font-size: 1.2rem; color: #D97706; margin: 0.2rem 0;">🎁 Free Trial Plan (1 Quote Included)</h3>
+                    <p id="profilePlanDesc" style="font-size: 0.775rem; color: var(--text-secondary); margin: 0;">Trial pass active. Upgrade to unlimited quotations anytime.</p>
+                  </div>
+                  <button type="button" class="btn btn-gold btn-sm" id="profilePlanBtn" onclick="switchView('pricing')">
+                    ⚙️ Upgrade / Manage Subscription
+                  </button>
+                </div>
+              </div>
+
+              <!-- STUDIO IDENTITY CARD -->
+              <div class="dash-card">
+                <div class="dash-card-header" style="margin-bottom: 1.25rem;">
+                  <h3 class="dash-card-title" style="font-size: 1.25rem;">🏢 Studio Details & Tax Information</h3>
+                </div>
+
+                <form onsubmit="saveStudioProfile(event)">
+                  <div class="modal-form-grid">
+                    <div class="form-group">
+                      <label class="form-label">STUDIO / COMPANY NAME</label>
+                      <input type="text" id="profileStudioName" class="form-control" placeholder="e.g. Luxe Design Studio" required>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">STUDIO TAGLINE / SUBTITLE</label>
+                      <input type="text" id="profileStudioTagline" class="form-control" placeholder="e.g. Architectural Interior Design" required>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">OFFICIAL PHONE / WHATSAPP</label>
+                      <input type="text" id="profileStudioPhone" class="form-control" placeholder="+91 98765 43210" required>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">OFFICIAL STUDIO EMAIL</label>
+                      <input type="email" id="profileStudioEmail" class="form-control" placeholder="contact@yourstudio.com" required>
+                    </div>
+                    <div class="form-group full-width">
+                      <label class="form-label">OFFICE / STUDIO ADDRESS</label>
+                      <input type="text" id="profileStudioAddress" class="form-control" placeholder="Shilaj, Ahmedabad, Gujarat" required>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">GSTIN / TAX REGISTRATION NO.</label>
+                      <input type="text" id="profileStudioGST" class="form-control" placeholder="24AAAAA0000A1Z5">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">DEFAULT CURRENCY SYMBOL</label>
+                      <input type="text" id="profileStudioCurrency" class="form-control" value="₹" required>
+                    </div>
+                    <div class="form-group full-width">
+                      <label class="form-label">STUDIO BRAND LOGO URL</label>
+                      <input type="text" id="profileStudioLogo" class="form-control" value="" placeholder="assets/logo.png">
+                    </div>
+                  </div>
+
+                  <div style="margin-top: 1.5rem; display: flex; justify-content: flex-end;">
+                    <button type="submit" class="btn btn-gold">
+                      <span>✓ SAVE STUDIO PROFILE</span>
+                    </button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- WORKSPACE DATA MANAGEMENT / DANGER ZONE -->
+              <div class="dash-card" style="border-left: 4px solid #EF4444;">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                  <div>
+                    <h4 style="font-size: 0.95rem; font-weight: 800; color: var(--text-primary); margin-bottom: 0.25rem;">🧹 Clean Workspace / Reset to Zero</h4>
+                    <p style="font-size: 0.775rem; color: var(--text-secondary); line-height: 1.4;">
+                      Clear all sample leads and demo quotations to start with a fresh, 100% clean dashboard.
+                    </p>
+                  </div>
+                  <button type="button" class="btn btn-outline btn-sm" style="color: #EF4444; border-color: #FCA5A5; font-weight: 800;" onclick="resetCurrentWorkspaceToZero()">
+                    🧹 Reset Workspace to 0
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- RIGHT COLUMN: BRAND LOGO & AUTHOR SIGNATURE -->
+            <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+              <!-- BRAND LOGO CARD -->
+              <div class="dash-card">
+                <span class="badge badge-gold" style="margin-bottom: 0.5rem;">BRAND ASSET</span>
+                <h3 style="font-family: var(--font-serif); font-size: 1.25rem; margin-bottom: 0.35rem;">Studio Brand Logo</h3>
+                <p style="font-size: 0.775rem; color: var(--text-secondary); margin-bottom: 1rem;">
+                  Appears at the top of every generated PDF quotation and report.
+                </p>
+
+                <div style="text-align: center; padding: 1.25rem; background: var(--bg-surface-elevated); border-radius: var(--radius-sm); border: 1px dashed var(--border-medium); margin-bottom: 1rem;">
+                  <img id="profileLogoPreviewImg" src="" alt="Studio Logo Preview" style="max-height: 70px; max-width: 100%; object-fit: contain; margin: 0 auto; display: none;" onerror="this.style.display='none'">
+                  <div id="profileLogoPlaceholder" style="font-size: 0.8rem; color: var(--text-muted); padding: 0.5rem 0;">
+                    🖼️ No Custom Logo Uploaded (Click Upload Logo below)
+                  </div>
+                </div>
+
+                <div style="font-size: 0.725rem; color: var(--text-muted); text-align: center;">
+                  Recommended format: Transparent PNG (Height ~60px)
+                </div>
+              </div>
+
+              <!-- AUTHOR SIGNATURE CARD -->
+              <div class="dash-card">
+                <span class="badge badge-gold" style="margin-bottom: 0.5rem;">OFFICIAL SIGNATURE</span>
+                <h3 style="font-family: var(--font-serif); font-size: 1.25rem; margin-bottom: 0.35rem;">Authorized Digital Signatory</h3>
+                <p style="font-size: 0.775rem; color: var(--text-secondary); margin-bottom: 1rem;">
+                  Draw or upload your signature to auto-seal client estimates.
+                </p>
+
+                <div id="profileSignaturePreviewWrap" style="text-align: center; padding: 1.25rem; background: var(--bg-surface-elevated); border-radius: var(--radius-sm); border: 1px dashed var(--border-medium); margin-bottom: 1rem;">
+                  <div id="profileSignatureEmptyText" style="font-size: 0.75rem; color: var(--text-muted);">No signature configured yet</div>
+                  <img id="profileSignatureImg" src="" alt="Digital Signature" style="display: none; max-height: 60px; max-width: 180px; object-fit: contain; margin: 0 auto;">
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                  <button class="btn btn-gold btn-sm" onclick="openSignatureModal()">✍️ Setup / Draw Signature</button>
+                  <button class="btn btn-outline btn-xs" id="removeSigBtn" style="display: none; color: #EF4444; border-color: #FCA5A5;" onclick="removeSignature()">❌ Remove Signature</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW 11: SAAS PRICING & ACTIVE SUBSCRIPTION MANAGEMENT -->
+        <div class="view-pane" id="view-pricing">
+          <!-- TOP ACTIVE SUBSCRIPTION & LIVE EXPIRY COUNTDOWN CARD -->
+          <div class="dash-card" style="margin-bottom: 2rem; background: linear-gradient(135deg, rgba(180, 140, 54, 0.09) 0%, rgba(16, 185, 129, 0.05) 50%, rgba(168, 85, 247, 0.05) 100%); border: 2px solid var(--accent-gold-border); border-radius: var(--radius-md); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1.5rem;">
+              <div>
+                <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                  <span class="badge badge-approved" style="font-size: 0.75rem; padding: 0.35rem 0.85rem; background: #FAF5FF; color: #7E22CE; border: 1px solid #D8B4FE;" id="workspaceActiveBadge">
+                    👑 ROYAL DIAMOND LIFETIME
+                  </span>
+                  <span style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted);" id="workspaceStudioOwnerName">
+                    🏢 Granvella Living
+                  </span>
+                </div>
+                <h2 style="font-family: var(--font-serif); font-size: 2.1rem; color: #7E22CE; margin: 0.25rem 0;" id="workspacePlanTitle">
+                  💎 Diamond Royal Plan (₹ 1,00,000 / Lifetime)
+                </h2>
+                <div style="font-size: 0.85rem; color: var(--text-secondary); display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;" id="workspacePlanSubtext">
+                  <span>💳 Transaction: <code style="color: var(--accent-gold); font-weight: 700;" id="workspaceTxnRef">pay_rzp_lifetime_granvella</code></span>
+                  <span>•</span>
+                  <span>🔒 100% Lifetime Studio Access Active</span>
+                </div>
+              </div>
+
+              <!-- LIVE EXPIRY COUNTDOWN & TIMER BOX -->
+              <div style="background: var(--bg-surface); padding: 1.25rem 1.75rem; border-radius: var(--radius-md); border: 2px solid #7E22CE; box-shadow: 0 6px 20px rgba(168, 85, 247, 0.15); min-width: 280px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem;">
+                  <span style="font-size: 0.7rem; font-weight: 800; color: #7E22CE; text-transform: uppercase; letter-spacing: 0.5px;">🗓️ LICENSE EXPIRY DATE</span>
+                  <span class="badge badge-approved" style="font-size: 0.65rem; padding: 0.15rem 0.5rem; background: #FAF5FF; color: #7E22CE;" id="workspaceExpiryAlertBadge">PERMANENT</span>
+                </div>
+                <div style="font-family: var(--font-serif); font-size: 1.65rem; font-weight: 800; color: #7E22CE; margin: 0.2rem 0;" id="workspacePlanExpiry">
+                  LIFETIME (NO EXPIRY)
+                </div>
+                <div style="font-size: 0.85rem; font-weight: 800; color: #7E22CE;" id="workspacePlanDaysLeft">
+                  ∞ Unlimited Permanent Access
+                </div>
+
+                <!-- PROGRESS BAR -->
+                <div class="license-progress-track">
+                  <div class="license-progress-fill" id="workspaceLicenseProgressBar" style="width: 100%;"></div>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.65rem; color: var(--text-muted); margin-top: 0.25rem;">
+                  <span>License Active</span>
+                  <span id="workspaceProgressPercentText">100% Remaining</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- QUICK 1-CLICK RENEWAL & UPGRADE CONTROLS -->
+            <div id="workspaceQuickRenewBox" style="margin-top: 1.5rem; border-top: 1px solid var(--border-light); padding-top: 1.25rem;">
+              <div style="font-size: 0.725rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.65rem;">
+                ⚡ 1-Click Instant Upgrade or Extend License via Razorpay:
+              </div>
+              <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                <button class="btn btn-outline" style="border-color: #94A3B8; color: #475569; font-weight: 800;" onclick="renewCurrentStudioSubscription('silver')">
+                  <span>🥈 Silver (₹ 1,000 / mo)</span>
+                </button>
+                <button class="btn btn-gold" onclick="renewCurrentStudioSubscription('gold')">
+                  <span>🥇 Gold (₹ 10,000 / yr)</span>
+                </button>
+                <button class="btn btn-outline" style="border-color: #0EA5E9; color: #0284C7; font-weight: 800; background: #F0F9FF;" onclick="renewCurrentStudioSubscription('platinum')">
+                  <span>💍 Platinum (₹ 50,000 / 10y)</span>
+                </button>
+                <button class="btn btn-outline" style="border-color: #A855F7; color: #7E22CE; font-weight: 800; background: #FAF5FF;" onclick="renewCurrentStudioSubscription('diamond')">
+                  <span>💎 Diamond Lifetime (₹ 1,00,000)</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- COMPARATIVE REAL PRICING PLANS -->
+          <div class="dash-card-header" style="margin-bottom: 1.5rem; text-align: center; display: block;">
+            <span class="badge badge-gold" style="margin-bottom: 0.5rem;">OFFICIAL SUBSCRIPTION TIERS</span>
+            <h2 class="dash-card-title" style="font-size: 2rem;">Studio Subscription Plans</h2>
+            <p style="font-size: 0.85rem; color: var(--text-secondary);">Instant automated plan activation via official Razorpay in-app checkout</p>
+          </div>
+
+          <div class="pricing-grid pricing-grid-2x2" style="max-width: 1380px; margin: 0 auto;">
+            <!-- 🥈 SILVER PLAN -->
+            <div class="pricing-card tier-silver" id="cardPlanSilver" style="border: 2px solid #94A3B8; background: #FFFFFF; border-radius: 12px; padding: 2rem 1.6rem; display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+                  <div style="font-family: var(--font-serif); font-size: 1.5rem; font-weight: 900; color: #1E293B;">🥈 SILVER PLAN</div>
+                  <span class="badge badge-approved" id="badgePlanSilver" style="display: none;">✓ ACTIVE</span>
+                </div>
+                <div style="display: inline-block; font-size: 0.775rem; font-weight: 900; background: #F1F5F9; color: #334155; padding: 0.35rem 0.75rem; border-radius: 6px; border: 1px solid #CBD5E1; margin-bottom: 1.25rem;">
+                  ⏳ VALIDITY: 1 MONTH (30 DAYS)
+                </div>
+
+                <div style="font-family: var(--font-serif); font-size: 2.2rem; font-weight: 900; color: #0F172A; line-height: 1; margin-bottom: 0.25rem;">
+                  ₹ 1,000 <span style="font-size: 0.85rem; font-family: var(--font-sans); color: #64748B; font-weight: 600;">/ month</span>
+                </div>
+                <p style="font-size: 0.775rem; color: #64748B; margin-bottom: 1.25rem;">Flexible month-to-month license.</p>
+
+                <ul class="plan-features-list" style="font-size: 0.825rem; line-height: 1.5; margin-bottom: 1.5rem;">
+                  <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Unlimited Quotations & CRM Leads</li>
+                  <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> High-Resolution PDF Proposals</li>
+                  <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> 18% GST Invoice Engine</li>
+                  <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Scope & Don'ts Protection</li>
+                  <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> 6-Stage Payment Tracker</li>
+                </ul>
+              </div>
+
+              <button class="btn btn-outline" style="width: 100%; justify-content: center; font-weight: 900; font-size: 0.875rem; border-color: #94A3B8; color: #1E293B;" id="btnPlanSilver" onclick="renewCurrentStudioSubscription('silver')">
+                <span>🥈 Renew Silver (₹ 1,000)</span>
+              </button>
+            </div>
+
+            <!-- 🥇 GOLD PLAN -->
+            <div class="pricing-card tier-gold" id="cardPlanGold" style="border: 2px solid var(--accent-gold); background: #FFFDF7; border-radius: 12px; padding: 2rem 1.6rem; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 10px 30px rgba(180, 140, 54, 0.15);">
+              <div>
+                <div class="pricing-card-badge" style="background: var(--accent-gold); color: #FFFFFF; font-weight: 800;">⭐ MOST POPULAR</div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+                  <div style="font-family: var(--font-serif); font-size: 1.5rem; font-weight: 900; color: #B48C36;">🥇 GOLD PLAN</div>
+                  <span class="badge badge-approved" id="badgePlanGold" style="display: none;">✓ ACTIVE</span>
+                </div>
+                <div style="display: inline-block; font-size: 0.775rem; font-weight: 900; background: #FEF3C7; color: #92400E; padding: 0.35rem 0.75rem; border-radius: 6px; border: 1px solid #FCD34D; margin-bottom: 1.25rem;">
+                  ⏳ VALIDITY: 1 YEAR (12 MONTHS)
+                </div>
+
+                <div style="font-family: var(--font-serif); font-size: 2.2rem; font-weight: 900; color: #B48C36; line-height: 1; margin-bottom: 0.25rem;">
+                  ₹ 10,000 <span style="font-size: 0.85rem; font-family: var(--font-sans); color: #64748B; font-weight: 600;">/ year</span>
+                </div>
+                <div style="font-size: 0.75rem; font-weight: 800; color: var(--accent-emerald); margin-bottom: 1.25rem;">(2 Months Free Included)</div>
+
+                <ul class="plan-features-list" style="font-size: 0.825rem; line-height: 1.5; margin-bottom: 1.5rem;">
+                  <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> All Silver Features Included</li>
+                  <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Custom Logo & Signature Setup</li>
+                  <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Scope Master Global Library</li>
+                  <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Priority 24/7 Dedicated Support</li>
+                </ul>
+              </div>
+
+              <button class="btn btn-gold" style="width: 100%; justify-content: center; font-weight: 900; font-size: 0.875rem;" id="btnPlanGold" onclick="renewCurrentStudioSubscription('gold')">
+                <span>🥇 Renew / Upgrade Gold (₹ 10,000)</span>
+              </button>
+            </div>
+
+            <!-- 💍 PLATINUM PLAN -->
+            <div class="pricing-card tier-platinum" id="cardPlanPlatinum" style="border: 2px solid #0EA5E9; background: #F0F9FF; border-radius: 12px; padding: 2rem 1.6rem; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 10px 30px rgba(14, 165, 233, 0.15);">
+              <div>
+                <div class="pricing-card-badge" style="background: #0284C7; color: #FFFFFF; font-weight: 800;">💎 10 YEARS • SAVE 60%</div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+                  <div style="font-family: var(--font-serif); font-size: 1.5rem; font-weight: 900; color: #0369A1;">💍 PLATINUM PLAN</div>
+                  <span class="badge badge-approved" id="badgePlanPlatinum" style="display: none; background: #E0F2FE; color: #0369A1;">✓ ACTIVE</span>
+                </div>
+                <div style="display: inline-block; font-size: 0.775rem; font-weight: 900; background: #E0F2FE; color: #0369A1; padding: 0.35rem 0.75rem; border-radius: 6px; border: 1px solid #7DD3FC; margin-bottom: 1.25rem;">
+                  ⏳ VALIDITY: 10 YEARS (120 MONTHS)
+                </div>
+
+                <div style="font-family: var(--font-serif); font-size: 2.2rem; font-weight: 900; color: #0284C7; line-height: 1; margin-bottom: 0.25rem;">
+                  ₹ 50,000 <span style="font-size: 0.85rem; font-family: var(--font-sans); color: #64748B; font-weight: 600;">/ 10 years</span>
+                </div>
+                <div style="font-size: 0.75rem; font-weight: 800; color: #0284C7; margin-bottom: 1.25rem;">(Effective Just ₹ 416 / Month!)</div>
+
+                <ul class="plan-features-list" style="font-size: 0.825rem; line-height: 1.5; margin-bottom: 1.5rem;">
+                  <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> 10 Full Years Studio Access</li>
+                  <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Multi-Device Studio Sync</li>
+                  <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> 10-Year Cloud Database Vault</li>
+                  <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> All Future Module Releases</li>
+                </ul>
+              </div>
+
+              <button class="btn btn-gold" style="width: 100%; justify-content: center; font-weight: 900; font-size: 0.875rem; background: linear-gradient(135deg, #0284C7 0%, #0EA5E9 100%); border-color: #0369A1;" id="btnPlanPlatinum" onclick="renewCurrentStudioSubscription('platinum')">
+                <span>💍 Upgrade to Platinum (₹ 50,000)</span>
+              </button>
+            </div>
+
+            <!-- 💎 DIAMOND PLAN -->
+            <div class="pricing-card tier-diamond" id="cardPlanDiamond" style="border: 2px solid #A855F7; background: linear-gradient(180deg, #FAF5FF 0%, #FFFFFF 100%); border-radius: 12px; padding: 2rem 1.6rem; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 12px 35px rgba(168, 85, 247, 0.2);">
+              <div>
+                <div class="pricing-card-badge" style="background: linear-gradient(135deg, #7E22CE 0%, #EC4899 100%); color: #FFFFFF; font-weight: 800;">👑 ROYAL VIP • LIFETIME</div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+                  <div style="font-family: var(--font-serif); font-size: 1.5rem; font-weight: 900; color: #7E22CE;">💎 DIAMOND PLAN</div>
+                  <span class="badge badge-approved" id="badgePlanDiamond" style="display: none; background: #FAF5FF; color: #7E22CE;">👑 ACTIVE</span>
+                </div>
+                <div style="display: inline-block; font-size: 0.775rem; font-weight: 900; background: #FAF5FF; color: #6B21A8; padding: 0.35rem 0.75rem; border-radius: 6px; border: 1px solid #D8B4FE; margin-bottom: 1.25rem;">
+                  ⏳ VALIDITY: LIFETIME ACCESS (FOREVER)
+                </div>
+
+                <div style="font-family: var(--font-serif); font-size: 2.2rem; font-weight: 900; color: #7E22CE; line-height: 1; margin-bottom: 0.25rem;">
+                  ₹ 1,00,000 <span style="font-size: 0.85rem; font-family: var(--font-sans); color: #64748B; font-weight: 600;">/ lifetime</span>
+                </div>
+                <div style="font-size: 0.75rem; font-weight: 800; color: #7E22CE; margin-bottom: 1.25rem;">(One-Time Investment • Own Forever)</div>
+
+                <ul class="plan-features-list" style="font-size: 0.825rem; line-height: 1.5; margin-bottom: 1.5rem;">
+                  <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Unlimited Lifetime Access (No Expiry)</li>
+                  <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> VIP Direct Developer WhatsApp Support</li>
+                  <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Unlimited Cloud Auto-Backups</li>
+                  <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Free Lifetime Future AI Releases</li>
+                </ul>
+              </div>
+
+              <button class="btn btn-gold" style="width: 100%; justify-content: center; font-weight: 900; font-size: 0.875rem; background: linear-gradient(135deg, #7E22CE 0%, #9333EA 100%); border-color: #6B21A8;" id="btnPlanDiamond" onclick="renewCurrentStudioSubscription('diamond')">
+                <span>💎 Upgrade to Diamond (₹ 1,00,000)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- USER PAYMENT HISTORY TABLE -->
+          <div class="dash-card" style="margin-top: 2rem; padding: 1.5rem; background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-md);" id="userPaymentHistoryCard">
+            <div class="dash-card-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;">
+              <div>
+                <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--text-primary); margin: 0;">📜 Payment & Billing History</h3>
+                <p style="font-size: 0.775rem; color: var(--text-muted); margin: 2px 0 0 0;">Official Razorpay transactions securely linked to your studio account.</p>
+              </div>
+              <span class="badge badge-approved" id="userPaymentHistoryCount">0 Transactions</span>
+            </div>
+            <div class="table-responsive">
+              <table class="table" style="width: 100%; font-size: 0.825rem;">
+                <thead>
+                  <tr style="background: var(--bg-surface-elevated); border-bottom: 1px solid var(--border-color);">
+                    <th style="padding: 0.75rem;">Date & Time</th>
+                    <th style="padding: 0.75rem;">Subscription Plan</th>
+                    <th style="padding: 0.75rem;">Amount</th>
+                    <th style="padding: 0.75rem;">Payment ID</th>
+                    <th style="padding: 0.75rem;">Order ID</th>
+                    <th style="padding: 0.75rem;">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="userPaymentHistoryTableBody">
+                  <tr>
+                    <td colspan="6" style="text-align: center; color: var(--text-muted); padding: 1.5rem;">
+                      No payment transactions recorded yet.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- ==========================================================================
+       LOGIN & SIGNUP MODALS
+       ========================================================================== -->
+    <!-- ==========================================================================
+       LOGIN MODAL (SECURE & PRIVATE)
+       ========================================================================== -->
+  
+
+  <div class="doc-modal-overlay" id="loginModal">
+    <div class="doc-modal-container" style="max-width: 440px;">
+      <div class="doc-modal-bar">
+        <div class="doc-modal-title"><span>PORTAL LOGIN</span></div>
+        <button class="close-btn" onclick="closeLoginModal()">&times;</button>
+      </div>
+
+      <div class="doc-modal-body">
+        <div style="margin-bottom: 1.5rem; text-align: center;">
+          <div style="font-family: var(--font-serif); font-size: 1.6rem; font-weight: 700; color: var(--text-primary);">Interior Automate</div>
+          <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.25rem;">Enter your registered studio email and password to access your workspace.</p>
+        </div>
+
+        <form onsubmit="handleAuthLogin(event)">
+          <div class="form-group" style="margin-bottom: 1.25rem;">
+            <label class="form-label">STUDIO EMAIL ADDRESS</label>
+            <input type="email" id="loginEmail" class="form-control" placeholder="name@yourstudio.com" required autocomplete="username">
+          </div>
+
+          <div class="form-group" style="margin-bottom: 1.75rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+              <label class="form-label" style="margin-bottom: 0;">PASSWORD</label>
+              <a href="#" onclick="openForgotPasswordModal(); return false;" style="font-size: 0.75rem; color: var(--accent-gold); text-decoration: none; font-weight: 700;">Forgot Password?</a>
+            </div>
+            <input type="password" id="loginPassword" class="form-control" placeholder="••••••••••••" required autocomplete="current-password">
+          </div>
+
+          <button type="submit" class="btn btn-gold" style="width: 100%; padding: 0.85rem; font-size: 0.9rem; font-weight: 800;">
+            <span>LOG IN TO PORTAL</span>
+          </button>
+        </form>
+
+        <div style="margin-top: 1.25rem; text-align: center; font-size: 0.8rem; border-top: 1px solid var(--border-light); padding-top: 1rem;">
+          <span style="color: var(--text-secondary);">Want to test first without payment?</span><br>
+          <a href="#" onclick="closeLoginModal(); openTrialModal(); return false;" style="color: var(--accent-gold); font-weight: 800; text-decoration: none; display: inline-block; margin-top: 0.35rem;">
+            🎁 Start 1-Quote Free Demo Workspace →
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       FORGOT PASSWORD MODAL (M7)
+       ========================================================================== -->
+  <div class="doc-modal-overlay" id="forgotPasswordModal">
+    <div class="doc-modal-container" style="max-width: 440px;">
+      <div class="doc-modal-bar">
+        <div class="doc-modal-title"><span>FORGOT PASSWORD</span></div>
+        <button class="close-btn" onclick="closeForgotPasswordModal()">&times;</button>
+      </div>
+      <div class="doc-modal-body">
+        <div style="margin-bottom: 1.5rem; text-align: center;">
+          <div style="font-family: var(--font-serif); font-size: 1.4rem; font-weight: 700; color: var(--text-primary);">Reset Studio Password</div>
+          <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.25rem;">Enter your registered email address. We will send a secure link to reset your password.</p>
+        </div>
+        <form onsubmit="handleForgotPassword(event)">
+          <div class="form-group" style="margin-bottom: 1.5rem;">
+            <label class="form-label">REGISTERED EMAIL ADDRESS</label>
+            <input type="email" id="forgotEmail" class="form-control" placeholder="name@yourstudio.com" required autocomplete="email">
+          </div>
+          <button type="submit" class="btn btn-gold" id="btnForgotSubmit" style="width: 100%; padding: 0.85rem; font-size: 0.9rem; font-weight: 800;">
+            <span>SEND RESET LINK</span>
+          </button>
+        </form>
+        <div style="margin-top: 1.25rem; text-align: center; font-size: 0.8rem; border-top: 1px solid var(--border-light); padding-top: 1rem;">
+          <a href="#" onclick="closeForgotPasswordModal(); openLoginModal('user'); return false;" style="color: var(--accent-gold); font-weight: 700; text-decoration: none;">
+            ← Back to Login
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       RESET PASSWORD MODAL (M7)
+       ========================================================================== -->
+  <div class="doc-modal-overlay" id="resetPasswordModal">
+    <div class="doc-modal-container" style="max-width: 440px;">
+      <div class="doc-modal-bar">
+        <div class="doc-modal-title"><span>SET NEW PASSWORD</span></div>
+        <button class="close-btn" onclick="closeResetPasswordModal()">&times;</button>
+      </div>
+      <div class="doc-modal-body">
+        <div style="margin-bottom: 1.5rem; text-align: center;">
+          <div style="font-family: var(--font-serif); font-size: 1.4rem; font-weight: 700; color: var(--text-primary);">Create New Password</div>
+          <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.25rem;">Enter your new password below (minimum 8 characters).</p>
+        </div>
+        <form onsubmit="handleResetPassword(event)">
+          <input type="hidden" id="resetTokenValue" value="">
+          <div class="form-group" style="margin-bottom: 1.25rem;">
+            <label class="form-label">NEW PASSWORD</label>
+            <input type="password" id="resetNewPassword" class="form-control" placeholder="••••••••••••" minlength="8" required autocomplete="new-password">
+          </div>
+          <div class="form-group" style="margin-bottom: 1.5rem;">
+            <label class="form-label">CONFIRM NEW PASSWORD</label>
+            <input type="password" id="resetConfirmPassword" class="form-control" placeholder="••••••••••••" minlength="8" required autocomplete="new-password">
+          </div>
+          <button type="submit" class="btn btn-gold" id="btnResetSubmit" style="width: 100%; padding: 0.85rem; font-size: 0.9rem; font-weight: 800;">
+            <span>UPDATE PASSWORD</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+    <!-- ==========================================================================
+       SIGNUP MODAL (COMPREHENSIVE STUDIO ONBOARDING PROFILE)
+       ========================================================================== -->
+    <!-- ==========================================================================
+       SIGNUP MODAL (COMPREHENSIVE ONBOARDING: LOGO, SIGNATURE & STUDIO DETAILS)
+       ========================================================================== -->
+  <div class="doc-modal-overlay" id="signupModal">
+    <div class="doc-modal-container" style="max-width: 680px;">
+      <div class="doc-modal-bar">
+        <div class="doc-modal-title"><span>CREATE NEW STUDIO ACCOUNT</span></div>
+        <button class="close-btn" onclick="closeSignupModal()">&times;</button>
+      </div>
+
+      <div class="doc-modal-body" style="max-height: 85vh; overflow-y: auto;">
+        <div style="margin-bottom: 1.25rem;">
+          <div style="font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700; color: var(--text-primary);">Join Interior Automate</div>
+          <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.25rem;">
+            Provide your studio details, brand logo, and official signature. Your workspace will automatically configure with your company branding.
+          </p>
+        </div>
+
+        <form onsubmit="handleAuthSignup(event)">
+          <!-- SUBSCRIPTION PLAN SELECTOR -->
+          <div class="form-group full-width" style="background: var(--bg-surface-elevated); padding: 1.15rem; border-radius: var(--radius-sm); border: 2px solid var(--accent-gold-border); margin-bottom: 0.5rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem;">
+              <label class="form-label" style="font-weight: 800; color: var(--accent-gold-hover); margin-bottom: 0;">SELECT SUBSCRIPTION PLAN *</label>
+              <span style="font-size: 0.7rem; font-weight: 700; color: var(--accent-emerald);">🔒 Razorpay Gateway Verified</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 0.65rem; margin-top: 0.5rem;">
+              <!-- SILVER -->
+              <label style="background: #FFFFFF; border: 2px solid var(--accent-gold); border-radius: 6px; padding: 0.75rem; cursor: pointer; display: flex; flex-direction: column; gap: 0.15rem;" id="labelPlanSilver" onclick="updateSignupPlanSelection('silver')">
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                  <strong style="font-size: 0.8rem; color: #334155;">🥈 Silver</strong>
+                  <input type="radio" name="signupPlanRadio" id="radioPlanSilver" value="silver" checked onchange="updateSignupPlanSelection('silver')">
+                </div>
+                <div style="font-size: 1.05rem; font-weight: 800; color: #334155;">₹ 1,000 <span style="font-size: 0.65rem; color: #64748B;">/ mo</span></div>
+                <div style="font-size: 0.65rem; color: #64748B;">1 Month</div>
+              </label>
+
+              <!-- GOLD -->
+              <label style="background: #FFFDF7; border: 2px solid #CBD5E1; border-radius: 6px; padding: 0.75rem; cursor: pointer; display: flex; flex-direction: column; gap: 0.15rem;" id="labelPlanGold" onclick="updateSignupPlanSelection('gold')">
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                  <strong style="font-size: 0.8rem; color: #B48C36;">🥇 Gold</strong>
+                  <input type="radio" name="signupPlanRadio" id="radioPlanGold" value="gold" onchange="updateSignupPlanSelection('gold')">
+                </div>
+                <div style="font-size: 1.05rem; font-weight: 800; color: #B48C36;">₹ 10,000 <span style="font-size: 0.65rem; color: #64748B;">/ yr</span></div>
+                <div style="font-size: 0.65rem; color: #166534; font-weight: 700;">1 Year (Save 2k)</div>
+              </label>
+
+              <!-- PLATINUM -->
+              <label style="background: #F0F9FF; border: 2px solid #CBD5E1; border-radius: 6px; padding: 0.75rem; cursor: pointer; display: flex; flex-direction: column; gap: 0.15rem;" id="labelPlanPlatinum" onclick="updateSignupPlanSelection('platinum')">
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                  <strong style="font-size: 0.8rem; color: #0284C7;">💍 Platinum</strong>
+                  <input type="radio" name="signupPlanRadio" id="radioPlanPlatinum" value="platinum" onchange="updateSignupPlanSelection('platinum')">
+                </div>
+                <div style="font-size: 1.05rem; font-weight: 800; color: #0284C7;">₹ 50,000 <span style="font-size: 0.65rem; color: #64748B;">/ 10y</span></div>
+                <div style="font-size: 0.65rem; color: #0369A1; font-weight: 700;">10 Years Access</div>
+              </label>
+
+              <!-- DIAMOND -->
+              <label style="background: #FAF5FF; border: 2px solid #CBD5E1; border-radius: 6px; padding: 0.75rem; cursor: pointer; display: flex; flex-direction: column; gap: 0.15rem;" id="labelPlanDiamond" onclick="updateSignupPlanSelection('diamond')">
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                  <strong style="font-size: 0.8rem; color: #7E22CE;">💎 Diamond</strong>
+                  <input type="radio" name="signupPlanRadio" id="radioPlanDiamond" value="diamond" onchange="updateSignupPlanSelection('diamond')">
+                </div>
+                <div style="font-size: 1.05rem; font-weight: 800; color: #7E22CE;">₹ 1,00,000</div>
+                <div style="font-size: 0.65rem; color: #7E22CE; font-weight: 700;">Lifetime VIP</div>
+              </label>
+            </div>
+
+
+          </div>
+
+          <div class="modal-form-grid">
+            <div class="form-group">
+              <label class="form-label">PRIMARY OWNER / DESIGNER NAME *</label>
+              <input type="text" id="signupName" class="form-control" placeholder="e.g. Fenil Patel" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">STUDIO / COMPANY NAME *</label>
+              <input type="text" id="signupStudio" class="form-control" placeholder="e.g. Luxe Design Studio" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">STUDIO TAGLINE / SUBTITLE *</label>
+              <input type="text" id="signupTagline" class="form-control" placeholder="e.g. Architectural Interior Design" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">OFFICIAL PHONE / WHATSAPP *</label>
+              <input type="tel" id="signupPhone" class="form-control" placeholder="+91 98765 43210" required>
+            </div>
+
+            <div class="form-group full-width">
+              <label class="form-label">OFFICIAL STUDIO EMAIL ADDRESS *</label>
+              <input type="email" id="signupEmail" class="form-control" placeholder="contact@yourstudio.com" required>
+            </div>
+
+            <div class="form-group full-width">
+              <label class="form-label">STUDIO OFFICE ADDRESS *</label>
+              <input type="text" id="signupAddress" class="form-control" placeholder="e.g. 402 Luxury Heights, SG Highway" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">CITY / LOCATION *</label>
+              <input type="text" id="signupCity" class="form-control" placeholder="Ahmedabad" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">GSTIN / TAX ID (OPTIONAL)</label>
+              <input type="text" id="signupGST" class="form-control" placeholder="24AAAAA0000A1Z5">
+            </div>
+
+            <!-- LOGO UPLOAD & PREVIEW -->
+            <div class="form-group full-width" style="background: var(--bg-surface-elevated); padding: 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border-light);">
+              <label class="form-label">🖼️ STUDIO BRAND LOGO (UPLOAD FILE)</label>
+              <input type="file" id="signupLogoFile" accept="image/*" class="form-control" style="padding: 0.4rem;" onchange="handleSignupLogoUpload(event)">
+              <div id="signupLogoPreviewBox" style="margin-top: 0.5rem; height: 50px; background: #FFFFFF; border: 1px dashed var(--border-medium); border-radius: 4px; display: flex; align-items: center; justify-content: center; overflow: hidden;">
+                <span id="signupLogoPlaceholderText" style="font-size: 0.75rem; color: var(--text-muted);">Brand Logo Preview (Optional — default icon applied if skipped)</span>
+                <img id="signupLogoPreviewImg" src="" alt="Studio Logo Preview" style="display: none; max-height: 44px; max-width: 100%; object-fit: contain;">
+              </div>
+            </div>
+
+            <!-- DIGITAL SIGNATURE: DRAW OR UPLOAD IMAGE / PDF -->
+            <div class="form-group full-width" style="background: var(--bg-surface-elevated); padding: 1.25rem; border-radius: var(--radius-sm); border: 1px solid var(--border-light);">
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
+                <label class="form-label" style="margin-bottom: 0;">✍️ AUTHORIZED DIGITAL SIGNATURE / SEAL</label>
+                <div style="display: flex; gap: 0.5rem;">
+                  <button type="button" class="btn btn-xs btn-gold" id="signupSigTabDraw" onclick="switchSignupSigMode('draw')">🖊️ Draw on Pad</button>
+                  <button type="button" class="btn btn-xs btn-outline" id="signupSigTabUpload" onclick="switchSignupSigMode('upload')">📁 Upload Image / PDF</button>
+                </div>
+              </div>
+
+              <!-- MODE 1: DRAW CANVAS -->
+              <div id="signupSigDrawWrap">
+                <div style="border: 1px solid #CBD5E1; border-radius: 4px; overflow: hidden; background: #FFFFFF;">
+                  <canvas id="signupSigCanvas" width="580" height="100" style="width: 100%; height: 100px; display: block; cursor: crosshair; touch-action: none;"></canvas>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.4rem;">
+                  <button type="button" class="btn btn-outline btn-xs" onclick="clearSignupSigCanvas()">🧹 Clear Signature Pad</button>
+                  <span style="font-size: 0.725rem; color: var(--text-muted);">Sign with mouse, stylus, or finger</span>
+                </div>
+              </div>
+
+              <!-- MODE 2: FILE UPLOAD (IMAGE OR PDF) -->
+              <div id="signupSigUploadWrap" style="display: none;">
+                <input type="file" id="signupSigFile" accept="image/*,.pdf,application/pdf" class="form-control" style="padding: 0.45rem;" onchange="handleSignupSigFileUpload(event)">
+                <div id="signupSigFilePreviewBox" style="margin-top: 0.5rem; padding: 0.75rem; background: #FFFFFF; border: 1px dashed var(--border-medium); border-radius: 4px; text-align: center;">
+                  <span id="signupSigFilePlaceholder" style="font-size: 0.75rem; color: var(--text-muted);">Supports PNG, JPG, JPEG or Official PDF Document Signature</span>
+                  <img id="signupSigFilePreviewImg" src="" alt="Signature Preview" style="display: none; max-height: 55px; max-width: 100%; object-fit: contain; margin: 0 auto;">
+                  <div id="signupSigPdfBadge" style="display: none; font-size: 0.8rem; font-weight: 700; color: #166534; background: #F0FDF4; padding: 0.4rem 0.75rem; border-radius: 4px; border: 1px solid #BBF7D0;">
+                    📄 PDF Signature File Attached & Verified
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group full-width">
+              <label class="form-label">CREATE ACCOUNT PASSWORD *</label>
+              <input type="password" id="signupPassword" class="form-control" placeholder="Minimum 6 characters" required minlength="6">
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-gold" id="signupSubmitBtn" style="width: 100%; margin-top: 1.5rem; padding: 0.95rem; font-size: 0.95rem; font-weight: 800;">
+            <span id="signupBtnText">💳 PAY ₹ 1,000 VIA RAZORPAY & ACTIVATE STUDIO</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+
+
+  <!-- INTERIOR AUTOMATE AI ASSISTANT DRAWER -->
+  <div class="ai-drawer" id="aiAssistantDrawer">
+    <div class="ai-drawer-header">
+      <div style="display: flex; align-items: center; gap: 0.5rem; color: var(--accent-gold); font-weight: 700; font-size: 0.85rem;">
+        <span>🤖 INTERIOR AUTOMATE AI</span>
+      </div>
+      <button class="close-btn" onclick="toggleAIDrawer()">&times;</button>
+    </div>
+
+    <!-- QUICK PROMPT CHIPS -->
+    <div class="ai-prompt-chips-wrap">
+      <span class="ai-prompt-chip" onclick="sendPromptFromChip('Estimate 3BHK Luxury Package')">⚡ 3BHK Quote</span>
+      <span class="ai-prompt-chip" onclick="sendPromptFromChip('Modular Kitchen SqFt Cost')">📐 Kitchen Cost</span>
+      <span class="ai-prompt-chip" onclick="sendPromptFromChip('WhatsApp Gujarati Follow-up')">💬 Gujarati Pitch</span>
+      <span class="ai-prompt-chip" onclick="sendPromptFromChip('Standard Payment Milestones')">💰 Milestones</span>
+      <span class="ai-prompt-chip" onclick="sendPromptFromChip('Create 2BHK Minimalist Quote')">✨ Auto-Generate 2BHK</span>
+    </div>
+
+    <div class="ai-chat-body" id="aiChatBody">
+      <div class="chat-msg bot">
+        Welcome to <strong>Interior Automate AI</strong>! I can assist you with instant room cost estimations, suggesting materials, drafting Gujarati/English client follow-up pitches, or automatically creating new quotations.
+      </div>
+    </div>
+
+    <form class="ai-chat-footer" onsubmit="sendAIMessage(event)">
+      <input type="text" id="aiMessageInput" class="form-control" placeholder="Ask Automate AI (e.g., 'Estimate 3BHK Kitchen')..." style="flex: 1;">
+      <button type="submit" class="btn btn-gold btn-sm">SEND</button>
+    </form>
+  </div>
+
+  
+  <!-- ==========================================================================
+       DIGITAL SIGNATURE SETUP MODAL (DRAW / UPLOAD)
+       ========================================================================== -->
+  <div class="doc-modal-overlay" id="signatureModal">
+    <div class="doc-modal-container" style="max-width: 580px;">
+      <div class="doc-modal-bar">
+        <div class="doc-modal-title">
+          <span>AUTHOR DIGITAL SIGNATURE</span>
+        </div>
+        <button class="close-btn" onclick="closeSignatureModal()">&times;</button>
+      </div>
+
+      <div class="doc-modal-body">
+        <div class="signature-tabs">
+          <button class="sig-tab-btn active" id="tabDrawBtn" onclick="switchSignatureTab('draw')">✍️ Draw Signature</button>
+          <button class="sig-tab-btn" id="tabUploadBtn" onclick="switchSignatureTab('upload')">📁 Upload Signature Image</button>
+        </div>
+
+        <!-- TAB 1: DRAW CANVAS -->
+        <div id="sigTabDraw">
+          <div class="canvas-toolbar">
+            <span style="font-size: 0.75rem; color: var(--text-secondary);">Draw your signature in the box below using mouse or touchscreen:</span>
+            <button class="btn btn-outline btn-xs" onclick="clearSignatureCanvas()">Clear Canvas</button>
+          </div>
+
+          <div class="signature-canvas-wrap">
+            <canvas id="signatureCanvas" width="500" height="180"></canvas>
+          </div>
+
+          <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1rem;">
+            <button class="btn btn-outline" onclick="closeSignatureModal()">Cancel</button>
+            <button class="btn btn-gold" onclick="saveSignatureFromCanvas()">✓ Save Signature</button>
+          </div>
+        </div>
+
+        <!-- TAB 2: UPLOAD IMAGE -->
+        <div id="sigTabUpload" style="display: none;">
+          <div class="signature-upload-dropzone" onclick="document.getElementById('sigImageFileInput').click()">
+            <div style="font-size: 2rem; margin-bottom: 0.5rem;">📄</div>
+            <strong style="font-size: 0.9rem; color: var(--text-primary);">Click to upload your signature image</strong>
+            <p style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.25rem;">Supported formats: PNG (Transparent recommended) or JPG</p>
+            <input type="file" id="sigImageFileInput" style="display: none;" accept="image/png, image/jpeg, image/jpg" onchange="handleSignatureFileUpload(event)">
+          </div>
+
+          <div id="uploadPreviewWrap" style="display: none; margin-top: 1rem; text-align: center; padding: 1rem; background: var(--bg-surface-elevated); border-radius: var(--radius-sm); border: 1px solid var(--border-light);">
+            <img id="uploadPreviewImg" src="" alt="Upload Preview" style="max-height: 70px; object-fit: contain;">
+          </div>
+
+          <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
+            <button class="btn btn-outline" onclick="closeSignatureModal()">Cancel</button>
+            <button class="btn btn-gold" id="saveUploadSigBtn" style="display: none;" onclick="saveSignatureFromUpload()">✓ Save Uploaded Signature</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  
+  <!-- ==========================================================================
+       WHATSAPP CRM PROPOSAL & FOLLOW-UP DISPATCH MODAL
+       ========================================================================== -->
+  <div class="doc-modal-overlay" id="whatsappModal">
+    <div class="wa-modal-box">
+      <div class="doc-modal-bar" style="background: #0C1014; border-radius: var(--radius-sm); margin-bottom: 1.25rem;">
+        <div class="doc-modal-title" style="color: #25D366;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg>
+          <span style="color: #FFFFFF;">SMART WHATSAPP CRM DISPATCH</span>
+        </div>
+        <button class="close-btn" onclick="closeWhatsAppModal()">&times;</button>
+      </div>
+
+      <!-- CLIENT SUMMARY BADGE -->
+      <div class="wa-client-badge">
+        <div>
+          <div style="font-size: 0.875rem; font-weight: 800; color: var(--text-primary);" id="waClientName">GRENCY PATEL</div>
+          <div style="font-size: 0.75rem; color: var(--text-secondary);" id="waClientScope">3BHK Luxury Interior Work — Shilaj, Ahmedabad</div>
+        </div>
+        <div style="text-align: right;">
+          <div style="font-size: 0.7rem; font-weight: 800; color: var(--accent-emerald);">WHATSAPP TARGET</div>
+          <div style="font-size: 0.85rem; font-weight: 700;" id="waClientPhone">+91 98765 43210</div>
+        </div>
+      </div>
+
+      <!-- TEMPLATE TABS -->
+      <div style="margin-bottom: 0.5rem; font-size: 0.7rem; font-weight: 800; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em;">
+        SELECT MESSAGE TEMPLATE:
+      </div>
+      <div class="wa-template-pills">
+        <button class="wa-tab-pill" id="waTab_inquiry" onclick="selectWhatsAppTemplate('inquiry', this)">🎯 1. New Inquiry</button>
+        <button class="wa-tab-pill" id="waTab_3d_ready" onclick="selectWhatsAppTemplate('3d_ready', this)">🎨 2. 3D Design Ready</button>
+        <button class="wa-tab-pill active" id="waTab_quote_pitch" onclick="selectWhatsAppTemplate('quote_pitch', this)">📄 3. Quotation Sent</button>
+        <button class="wa-tab-pill" id="waTab_approved" onclick="selectWhatsAppTemplate('approved', this)">🤝 4. Project Approved</button>
+        <button class="wa-tab-pill" id="waTab_payment_due" onclick="selectWhatsAppTemplate('payment_due', this)">💰 5. Milestone Due</button>
+        <button class="wa-tab-pill" id="waTab_gujarati" onclick="selectWhatsAppTemplate('gujarati', this)">🌟 6. Gujarati Pitch</button>
+      </div>
+
+      <!-- EDITABLE PREVIEW TEXTAREA -->
+      <textarea id="waMessageTextarea" class="wa-preview-textarea"></textarea>
+
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <button class="btn btn-outline btn-sm" onclick="copyWhatsAppText()">📋 Copy Message Text</button>
+        <div style="display: flex; gap: 0.75rem;">
+          <button class="btn btn-outline" onclick="closeWhatsAppModal()">Cancel</button>
+          <button class="btn btn-success" onclick="dispatchWhatsAppDirect()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+            <span>🚀 Send on WhatsApp</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <!-- ==========================================================================
+       FINISH MATERIAL SPECIFICATION MODAL (ADD / EDIT)
+       ========================================================================== -->
+  <div class="doc-modal-overlay" id="materialModal">
+    <div class="doc-modal-container" style="max-width: 550px;">
+      <div class="doc-modal-bar">
+        <div class="doc-modal-title"><span id="materialModalTitle">ADD FINISH MATERIAL SPECIFICATION</span></div>
+        <button class="close-btn" onclick="closeMaterialModal()">&times;</button>
+      </div>
+      <div class="doc-modal-body">
+        <form onsubmit="saveMaterialForm(event)">
+          <input type="hidden" id="materialEditIndex" value="-1">
+          <div class="modal-form-grid">
+            <div class="form-group full-width">
+              <label class="form-label">MATERIAL CATEGORY / TRADE</label>
+              <input type="text" id="matCategory" class="form-control" placeholder="e.g. Decorative Laminates / Veneer / Hardware" required>
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">APPROVED BRANDS & ARCHITECTURAL SPECIFICATIONS</label>
+              <textarea id="matSpecs" class="form-control" rows="3" placeholder="e.g. 1.0mm Merino / Royale Touche / Greenlam Designer Laminate with Soft-Close Hinges" required></textarea>
+            </div>
+          </div>
+          <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 1.5rem;">
+            <button type="button" class="btn btn-outline" onclick="closeMaterialModal()">CANCEL</button>
+            <button type="submit" class="btn btn-gold">SAVE MATERIAL SPECIFICATION</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  
+  
+  <!-- ==========================================================================
+       1-CLICK SMART QUOTATION GENERATOR MODAL
+       ========================================================================== -->
+    <div class="doc-modal-overlay" id="smartQuoteModal">
+    <div class="doc-modal-container" style="max-width: 940px; width: 95vw;">
+      <div class="doc-modal-bar">
+        <div class="doc-modal-title"><span>⚡ 1-CLICK SMART ARCHITECTURAL QUOTATION ENGINE</span></div>
+        <button class="close-btn" onclick="closeSmartQuoteModal()">&times;</button>
+      </div>
+      <div class="doc-modal-body" style="padding: 1.5rem 1.75rem;">
+        
+        <div style="background: linear-gradient(135deg, rgba(180, 140, 54, 0.12) 0%, rgba(15, 23, 42, 0.04) 100%); border: 1.5px solid var(--accent-gold); border-radius: var(--radius-md); padding: 1.15rem 1.5rem; margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+          <div>
+            <div style="font-size: 0.95rem; font-weight: 800; color: var(--accent-gold); display: flex; align-items: center; gap: 0.5rem;">
+              <span>✨ 3D Architectural Room & Material Multiplier</span>
+            </div>
+            <div style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.25rem;">
+              Auto-calculates room-by-room items, custom carpentry, modular kitchen, gypsum ceilings, finishes & 18% GST in 1 second.
+            </div>
+          </div>
+          <span class="badge badge-gold" style="font-size: 0.75rem; padding: 0.4rem 0.8rem;">⚡ 1-Click Instant Engine</span>
+        </div>
+
+        <form onsubmit="generateSmartQuotation(event)">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+            
+            <!-- Left Column: Client & Project Info -->
+            <div style="display: flex; flex-direction: column; gap: 1rem;">
+              <div class="form-group">
+                <label class="form-label" style="font-weight: 800; font-size: 0.75rem; color: var(--accent-gold);">CLIENT FULL NAME *</label>
+                <input type="text" id="smartClientName" class="form-control" placeholder="e.g. Rajesh & Priya Shah" required style="font-weight: 600;">
+              </div>
+              <div class="form-group">
+                <label class="form-label" style="font-weight: 800; font-size: 0.75rem; color: var(--accent-gold);">PHONE / WHATSAPP NUMBER *</label>
+                <input type="tel" id="smartPhone" class="form-control" placeholder="+91 98250 11223" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" style="font-weight: 800; font-size: 0.75rem; color: var(--accent-gold);">PROJECT / SITE LOCATION</label>
+                <input type="text" id="smartAddress" class="form-control" placeholder="e.g. Flat A-902, Shilaj, Ahmedabad">
+              </div>
+            </div>
+
+            <!-- Right Column: BHK Package & Specification Tier Selection -->
+            <div style="display: flex; flex-direction: column; gap: 1rem;">
+              <div class="form-group">
+                <label class="form-label" style="font-weight: 800; font-size: 0.75rem; color: var(--accent-gold);">PROPERTY BHK LAYOUT *</label>
+                <select id="smartBHKType" class="form-control" required onchange="updateSmartQuotePreview()" style="font-weight: 700;">
+                  <option value="1BHK">1 BHK (Starter Compact Residence)</option>
+                  <option value="2BHK">2 BHK (Modern Minimalist Suite)</option>
+                  <option value="3BHK" selected>3 BHK (Luxury Residence Package)</option>
+                  <option value="4BHK">4 BHK (Royal Penthouse)</option>
+                  <option value="Villa">Heritage Bungalow / Villa</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" style="font-weight: 800; font-size: 0.75rem; color: var(--accent-gold);">BUDGET & FINISH SPECIFICATION TIER *</label>
+                <select id="smartBudgetTier" class="form-control" required onchange="updateSmartQuotePreview()" style="font-weight: 700;">
+                  <option value="economy">Economy / Standard (Laminate + MDF / Commercial Ply)</option>
+                  <option value="premium" selected>Premium Commercial (Marine Ply + High-Gloss Acrylic)</option>
+                  <option value="luxury">Ultra Luxury (PU Polish + Teak Veneer + Fluted + Statuario Marble)</option>
+                </select>
+              </div>
+
+              <!-- Dynamic Specification Tier Card -->
+              <div id="smartTierPreviewBox" style="background: var(--bg-card); border: 1.5px solid var(--border-color); border-radius: var(--radius-md); padding: 1rem; font-size: 0.8rem; line-height: 1.5;">
+                <div style="font-weight: 800; color: var(--accent-gold); margin-bottom: 0.35rem;" id="smartTierPreviewTitle">⭐ Premium Commercial (Marine Ply + Acrylic)</div>
+                <div style="color: var(--text-secondary); font-size: 0.775rem;" id="smartTierPreviewDesc">
+                  Includes IS:710 Marine BWP Plywood, High-Gloss Anti-Scratch Acrylic, Soft-Close Tandem Drawers (Hettich/Hafele), Profile Glass Cabinets, Gypsum False Ceilings & Asian Paints Royale.
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--border-color); flex-wrap: wrap; gap: 1rem;">
+            <div style="font-size: 0.8rem; color: var(--text-secondary);">
+              💡 <em>You can customize templates in <strong>BHK Packages</strong> menu anytime.</em>
+            </div>
+            <div style="display: flex; gap: 1rem;">
+              <button type="button" class="btn btn-outline" onclick="closeSmartQuoteModal()">CANCEL</button>
+              <button type="submit" class="btn btn-gold" style="padding: 0.75rem 1.75rem; font-weight: 800; font-size: 0.95rem;">
+                <span>⚡ GENERATE 1-CLICK ESTIMATE</span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       + CREATE CUSTOM QUOTATION ESTIMATE MODAL
+       ========================================================================== -->
+  <div class="doc-modal-overlay" id="newQuoteModal">
+    <div class="doc-modal-container" style="max-width: 540px;">
+      <div class="doc-modal-bar">
+        <div class="doc-modal-title"><span>+ CREATE CUSTOM QUOTATION</span></div>
+        <button class="close-btn" onclick="closeCreateQuoteModal()">&times;</button>
+      </div>
+      <div class="doc-modal-body">
+        <form onsubmit="createNewQuotation(event)">
+          <div class="modal-form-grid">
+            <div class="form-group full-width">
+              <label class="form-label">CLIENT NAME *</label>
+              <input type="text" id="newClientName" class="form-control" placeholder="e.g. Amitbhai Patel" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">PHONE / WHATSAPP *</label>
+              <input type="tel" id="newPhone" class="form-control" placeholder="+91 98980 44556" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">ESTIMATE DATE *</label>
+              <input type="date" id="newDate" class="form-control" required>
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">SITE / PROJECT LOCATION</label>
+              <input type="text" id="newAddress" class="form-control" placeholder="e.g. Flat 402, Althan, Surat">
+            </div>
+            <div class="form-group">
+              <label class="form-label">INITIAL REVISION TAG</label>
+              <input type="hidden" id="newScope" value="Turnkey Interior">
+            <input type="text" id="newRevision" class="form-control" placeholder="R0" value="R0">
+            </div>
+          </div>
+          <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 1.5rem;">
+            <button type="button" class="btn btn-outline" onclick="closeCreateQuoteModal()">CANCEL</button>
+            <button type="submit" class="btn btn-gold">🚀 OPEN ESTIMATE BUILDER</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       + ADD NEW CRM CLIENT LEAD MODAL
+       ========================================================================== -->
+  <div class="doc-modal-overlay" id="newLeadModal">
+    <div class="doc-modal-container" style="max-width: 540px;">
+      <div class="doc-modal-bar">
+        <div class="doc-modal-title"><span>+ ADD NEW CRM CLIENT LEAD</span></div>
+        <button class="close-btn" onclick="closeNewLeadModal()">&times;</button>
+      </div>
+      <div class="doc-modal-body">
+        <form onsubmit="createNewLead(event)">
+          <div class="modal-form-grid">
+            <div class="form-group full-width">
+              <label class="form-label">CLIENT FULL NAME *</label>
+              <input type="text" id="leadName" class="form-control" placeholder="e.g. Dr. Sameer Joshi" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">PHONE / WHATSAPP *</label>
+              <input type="tel" id="leadPhone" class="form-control" placeholder="+91 98250 00000" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">EMAIL ADDRESS</label>
+              <input type="email" id="leadEmail" class="form-control" placeholder="client@example.com">
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">SITE / LOCATION</label>
+              <input type="text" id="leadAddress" class="form-control" placeholder="e.g. Iscon Platinum, Bopal, Ahmedabad">
+            </div>
+            <div class="form-group">
+              <label class="form-label">PROJECT SCOPE</label>
+              <input type="text" id="leadScope" class="form-control" placeholder="e.g. 3BHK Full Turnkey Interior">
+            </div>
+            <div class="form-group">
+              <label class="form-label">PIPELINE STAGE</label>
+              <select id="leadStage" class="form-control">
+                <option value="inquiry">New Inquiry</option>
+                <option value="site_visit">Site Visit / Measurement</option>
+                <option value="design">Design & Concept Phase</option>
+                <option value="proposal">Quotation Proposal Sent</option>
+                <option value="approved">Approved & Execution</option>
+              </select>
+            </div>
+          </div>
+          <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 1.5rem;">
+            <button type="button" class="btn btn-outline" onclick="closeNewLeadModal()">CANCEL</button>
+            <button type="submit" class="btn btn-gold">+ ADD TO CRM</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ==========================================================================
+       STUDIO BACKUP, CLOUD SYNC & EXPORT MODAL
+       ========================================================================== -->
+  <div class="doc-modal-overlay" id="backupDataModal">
+    <div class="doc-modal-container" style="max-width: 680px;">
+      <div class="doc-modal-bar">
+        <div class="doc-modal-title"><span>💾 STUDIO BACKUP & CLOUD VAULT</span></div>
+        <button class="close-btn" onclick="closeBackupModal()">&times;</button>
+      </div>
+      <div class="doc-modal-body">
+        <div style="background: rgba(180, 140, 54, 0.08); border: 1.5px solid var(--accent-gold-border); border-radius: var(--radius-md); padding: 1.25rem; margin-bottom: 1.25rem;">
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.35rem;">
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+              <span style="font-size: 1.25rem;">🛡️</span>
+              <span style="font-size: 0.9rem; font-weight: 800; color: var(--accent-gold);">100% Studio Data Security & Cloud Vault</span>
+            </div>
+            <span class="badge badge-approved" style="font-size: 0.7rem;">ENCRYPTED & PROTECTED</span>
+          </div>
+          <p style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5; margin: 0 0 0.4rem 0;" id="backupStatusText">
+            Download an encrypted offline JSON backup of your studio's client CRM, quotations, project milestones, and branding.
+          </p>
+          <div style="font-size: 0.75rem; color: var(--accent-gold);" id="cloudBackupSyncStatusText">
+            🟢 <strong>Cloud Sync Status:</strong> Active & Connected (Auto-synchronized on every change)
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.25rem;">
+          <!-- CARD 1: JSON EXPORT -->
+          <div style="background: var(--bg-surface-elevated); border: 1px solid var(--border-light); border-radius: var(--radius-sm); padding: 1.25rem; text-align: center; display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <div style="font-size: 2rem; margin-bottom: 0.35rem;">📥</div>
+              <div style="font-weight: 800; font-size: 0.9rem; color: var(--text-primary); margin-bottom: 0.25rem;">Export JSON Backup</div>
+              <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.85rem; line-height: 1.4;">Download a complete portable offline backup file of all quotations, CRM leads, and studio settings.</p>
+            </div>
+            <button class="btn btn-gold btn-sm" style="width: 100%; font-weight: 800;" onclick="exportJSONBackup()">💾 Download JSON Backup</button>
+          </div>
+
+          <!-- CARD 2: JSON RESTORE -->
+          <div style="background: var(--bg-surface-elevated); border: 1px solid var(--border-light); border-radius: var(--radius-sm); padding: 1.25rem; text-align: center; display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <div style="font-size: 2rem; margin-bottom: 0.35rem;">📤</div>
+              <div style="font-weight: 800; font-size: 0.9rem; color: var(--text-primary); margin-bottom: 0.25rem;">Restore from Backup</div>
+              <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.85rem; line-height: 1.4;">Upload a previously saved JSON backup to safely restore all your studio records without data loss.</p>
+            </div>
+            <input type="file" id="backupFileInput" data-alias="jsonFileInput" name="backupFileInput" accept=".json" style="display: none;" onchange="importJSONBackup(event)">
+            <button class="btn btn-outline btn-sm" style="width: 100%; font-weight: 800;" onclick="document.getElementById('backupFileInput').click()">📂 Select & Restore JSON</button>
+          </div>
+
+          <!-- CARD 3: INSTANT CLOUD SYNC -->
+          <div style="background: var(--bg-surface-elevated); border: 1px solid var(--border-light); border-radius: var(--radius-sm); padding: 1.25rem; text-align: center; display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <div style="font-size: 2rem; margin-bottom: 0.35rem;">☁️</div>
+              <div style="font-weight: 800; font-size: 0.9rem; color: var(--text-primary); margin-bottom: 0.25rem;">Instant Cloud Sync</div>
+              <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.85rem; line-height: 1.4;">Push all latest estimates, clients, and branding to the cloud server for cross-device mobile sync.</p>
+            </div>
+            <button id="btnInstantCloudSync" class="btn btn-gold btn-sm" style="width: 100%; font-weight: 800;" onclick="triggerInstantCloudBackup()">☁️ Sync to Cloud Now</button>
+          </div>
+
+          <!-- CARD 4: EXCEL / CSV EXPORT -->
+          <div style="background: var(--bg-surface-elevated); border: 1px solid var(--border-light); border-radius: var(--radius-sm); padding: 1.25rem; text-align: center; display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <div style="font-size: 2rem; margin-bottom: 0.35rem;">📊</div>
+              <div style="font-weight: 800; font-size: 0.9rem; color: var(--text-primary); margin-bottom: 0.25rem;">Excel / CSV Export</div>
+              <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.85rem; line-height: 1.4;">Export spreadsheets of all your client leads and quotation financial breakdowns.</p>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem;">
+              <button class="btn btn-outline btn-xs" style="font-weight: 700;" onclick="exportLeadsCSV()">📊 CRM Leads</button>
+              <button class="btn btn-outline btn-xs" style="font-weight: 700;" onclick="exportQuotationsCSV()">📑 Quotes</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-light); padding-top: 1rem;">
+          <button type="button" class="btn btn-danger btn-xs" onclick="resetToSampleData()">🔄 Reset to Factory Demo</button>
+          <button type="button" class="btn btn-outline" onclick="closeBackupModal()">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ==========================================================================
+       ARCHITECTURAL ESTIMATE & PROPOSAL PDF VIEWER MODAL
+       ========================================================================== -->
+  <div class="doc-modal-overlay" id="quotationDocModal">
+    <div class="doc-modal-container" style="max-width: 960px; max-height: 92vh; display: flex; flex-direction: column;">
+      <div class="doc-modal-bar">
+        <div class="doc-modal-title">
+          <span>📄 ARCHITECTURAL INTERIOR ESTIMATE & TAX INVOICE</span>
+          <span id="docModalBrandName" style="font-size: 0.75rem; color: var(--accent-gold); margin-left: 0.75rem; font-weight: 700;"></span>
+        </div>
+        <div style="display: flex; gap: 0.5rem; align-items: center;">
+          <button class="btn btn-gold btn-xs" onclick="downloadPDF()">⬇️ Download PDF</button>
+          <button class="btn btn-outline btn-xs" onclick="printQuotation()">🖨️ Print Proposal</button>
+          <button class="close-btn" onclick="closeQuotationModal()">&times;</button>
+        </div>
+      </div>
+      <div class="doc-modal-body" style="overflow-y: auto; background: #525659; padding: 1.5rem; display: flex; justify-content: center;">
+        <div id="quotationPaperContent" class="doc-paper" style="background: #FFFFFF; color: #1E293B; width: 100%; max-width: 820px; min-height: 1000px; padding: 2.5rem; border-radius: 4px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+          <!-- Dynamic Content rendered by openQuotationModal in app.js -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       BHK TEMPLATE BUILDER MODAL
+       ========================================================================== -->
+  <div class="doc-modal-overlay" id="templateModal">
+    <div class="doc-modal-container" style="max-width: 560px;">
+      <div class="doc-modal-bar">
+        <div class="doc-modal-title"><span id="templateModalTitle">ADD NEW BHK TEMPLATE</span></div>
+        <button class="close-btn" onclick="closeTemplateModal()">&times;</button>
+      </div>
+      <div class="doc-modal-body">
+        <form onsubmit="saveTemplateForm(event)">
+          <input type="hidden" id="templateEditIndex" value="-1">
+          <div class="modal-form-grid">
+            <div class="form-group full-width">
+              <label class="form-label">TEMPLATE TITLE *</label>
+              <input type="text" id="tplTitle" class="form-control" placeholder="e.g. 3 BHK Luxury Penthouse" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">TAG / BADGE *</label>
+              <input type="text" id="tplBadge" class="form-control" placeholder="e.g. LUXURY 3BHK" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">ESTIMATED BASE VALUE *</label>
+              <input type="text" id="tplBaseVal" class="form-control" placeholder="e.g. ₹ 18.50 Lakhs" required>
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">SCOPE DESCRIPTION</label>
+              <textarea id="tplDesc" class="form-control" rows="3" placeholder="Foyer, Living room panelling, Acrylic kitchen, 3 Bedrooms with wardrobes..."></textarea>
+            </div>
+          </div>
+          <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 1.5rem;">
+            <button type="button" class="btn btn-outline" onclick="closeTemplateModal()">Cancel</button>
+            <button type="submit" class="btn btn-gold">✓ Save BHK Template</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       DECOR & MATERIAL CATALOG MODAL
+       ========================================================================== -->
+  <div class="doc-modal-overlay" id="decorModal">
+    <div class="doc-modal-container" style="max-width: 540px;">
+      <div class="doc-modal-bar">
+        <div class="doc-modal-title"><span id="decorModalTitle">ADD MASTER DECOR ITEM</span></div>
+        <button class="close-btn" onclick="closeDecorModal()">&times;</button>
+      </div>
+      <div class="doc-modal-body">
+        <form onsubmit="saveDecorForm(event)">
+          <input type="hidden" id="decorEditIndex" value="-1">
+          <div class="modal-form-grid">
+            <div class="form-group full-width">
+              <label class="form-label">MATERIAL / ITEM SPECIFICATION *</label>
+              <input type="text" id="decorName" class="form-control" placeholder="e.g. 1.5mm High-Gloss Anti-Scratch Acrylic Sheet" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">CATEGORY *</label>
+              <select id="decorCategory" class="form-control">
+                <option value="Living Room">Living Room</option>
+                <option value="Kitchen">Kitchen</option>
+                <option value="Master Bedroom">Master Bedroom</option>
+                <option value="Civil & Ceilings">Civil & Ceilings</option>
+                <option value="Hardware & Fittings">Hardware & Fittings</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">MEASUREMENT UNIT *</label>
+              <input type="text" id="decorType" class="form-control" placeholder="Per Sq.Ft / Per RFT / Per Pc" required>
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">STANDARD STUDIO RATE (₹) *</label>
+              <input type="number" id="decorRate" class="form-control" placeholder="e.g. 1850" required>
+            </div>
+          </div>
+          <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 1.5rem;">
+            <button type="button" class="btn btn-outline" onclick="closeDecorModal()">Cancel</button>
+            <button type="submit" class="btn btn-gold">✓ Save Decor Item</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       PROMO OFFERS & COUPONS MODAL
+       ========================================================================== -->
+  <div class="doc-modal-overlay" id="offerModal">
+    <div class="doc-modal-container" style="max-width: 540px;">
+      <div class="doc-modal-bar">
+        <div class="doc-modal-title"><span id="offerModalTitle">ADD PROMO OFFER</span></div>
+        <button class="close-btn" onclick="closeOfferModal()">&times;</button>
+      </div>
+      <div class="doc-modal-body">
+        <form onsubmit="saveOfferForm(event)">
+          <input type="hidden" id="offerEditIndex" value="-1">
+          <div class="modal-form-grid">
+            <div class="form-group">
+              <label class="form-label">COUPON CODE (UPPERCASE) *</label>
+              <input type="text" id="offerCode" class="form-control" placeholder="e.g. FESTIVE15" required style="text-transform: uppercase;">
+            </div>
+            <div class="form-group">
+              <label class="form-label">OFFER TITLE *</label>
+              <input type="text" id="offerTitle" class="form-control" placeholder="e.g. Diwali Festive Bonus" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">DISCOUNT TYPE *</label>
+              <select id="offerDiscountType" class="form-control">
+                <option value="percent">Percentage Discount (%)</option>
+                <option value="flat">Flat Amount Discount (₹)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">DISCOUNT VALUE *</label>
+              <input type="number" id="offerValue" class="form-control" placeholder="e.g. 10 for 10% or 50000 for ₹50k" required>
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">OFFER TERMS & DESCRIPTION</label>
+              <textarea id="offerDesc" class="form-control" rows="2" placeholder="Applies on full turnkey apartment & villa estimates"></textarea>
+            </div>
+          </div>
+          <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 1.5rem;">
+            <button type="button" class="btn btn-outline" onclick="closeOfferModal()">Cancel</button>
+            <button type="submit" class="btn btn-gold">✓ Save Promo Offer</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ==========================================================================
+       OFFICIAL RAZORPAY PAYMENT VERIFICATION & LICENSE ACTIVATION MODAL
+       ========================================================================== -->
+  <div class="doc-modal-overlay" id="paymentVerificationModal">
+    <div class="doc-modal-container" style="max-width: 580px;">
+      <div class="doc-modal-bar" style="background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);">
+        <div class="doc-modal-title" style="color: var(--accent-gold);">
+          <span>💳 VERIFY RAZORPAY PAYMENT & ACTIVATE LICENSE</span>
+        </div>
+        <button class="close-btn" onclick="closePaymentVerificationModal()">&times;</button>
+      </div>
+
+      <div class="doc-modal-body" style="padding: 1.75rem;">
+        <div style="text-align: center; margin-bottom: 1.25rem;">
+          <div style="font-size: 2.2rem; margin-bottom: 0.35rem;">⚡</div>
+          <h2 style="font-family: var(--font-serif); font-size: 1.5rem; font-weight: 800; color: var(--text-primary); margin-bottom: 0.25rem;">
+            Complete Payment on Razorpay
+          </h2>
+          <p style="font-size: 0.825rem; color: var(--text-secondary); line-height: 1.4;">
+            We have opened your secure Razorpay checkout page. Please complete your transaction and enter your Payment ID / UPI Ref below.
+          </p>
+        </div>
+
+        <!-- SELECTED PLAN SUMMARY -->
+        <div style="background: var(--bg-surface-elevated); border: 2px solid var(--accent-gold-border); border-radius: var(--radius-md); padding: 1.15rem; margin-bottom: 1.25rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-light); padding-bottom: 0.75rem; margin-bottom: 0.75rem;">
+            <div>
+              <div style="font-size: 0.7rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase;">SELECTED PLAN</div>
+              <strong style="font-size: 1.1rem; color: var(--text-primary);" id="verifyPlanTitle">Pro Gold Plan</strong>
+            </div>
+            <div style="text-align: right;">
+              <div style="font-size: 0.7rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase;">AMOUNT DUE</div>
+              <strong style="font-size: 1.35rem; color: var(--accent-gold);" id="verifyPlanPrice">₹ 10,000</strong>
+            </div>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 0.775rem; color: var(--text-secondary);">
+            <span>Validity: <strong id="verifyPlanValidity">1 Year (12 Months)</strong></span>
+            <span>Quotation Quota: <strong style="color: var(--accent-emerald);">♾️ Unlimited</strong></span>
+          </div>
+        </div>
+
+        <!-- RE-OPEN RAZORPAY LINK IF POPUP BLOCKED -->
+        <div style="margin-bottom: 1.25rem;">
+          <a href="#" target="_blank" rel="noopener noreferrer" id="verifyRazorpayDirectLink" class="btn btn-outline" style="width: 100%; justify-content: center; font-weight: 800; font-size: 0.85rem; border-color: var(--accent-gold); color: var(--accent-gold);">
+            🔗 Click here if Razorpay didn't open automatically
+          </a>
+        </div>
+
+        <!-- PAYMENT VERIFICATION FORM -->
+        <form onsubmit="submitPaymentVerification(event)">
+          <div class="form-group" style="margin-bottom: 1.25rem;">
+            <label class="form-label" style="display: flex; justify-content: space-between;">
+              <span>RAZORPAY PAYMENT ID / UPI REF (UTR) *</span>
+              <span style="font-size: 0.65rem; color: var(--accent-gold); text-transform: none;">Required for instant activation</span>
+            </label>
+            <input type="text" id="verifyPaymentRefInput" class="form-control" placeholder="e.g. pay_Q8aBx9876543 or 12-digit UPI UTR (e.g. 423567890123)" required style="font-weight: 700; font-family: monospace; font-size: 0.95rem; letter-spacing: 0.5px;">
+            <div style="font-size: 0.725rem; color: var(--text-muted); margin-top: 0.35rem;">
+              ℹ️ You can find your Payment ID on your Razorpay success screen, SMS, or bank/UPI transaction receipt.
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 0.75rem; justify-content: flex-end;">
+            <button type="button" class="btn btn-outline" onclick="closePaymentVerificationModal()">Cancel</button>
+            <button type="submit" class="btn btn-gold" style="font-weight: 900;">
+              🔒 VERIFY & ACTIVATE LICENSE
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+
+
+
+<!-- ==========================================================================
+       INSTANT FREE STUDIO TRIAL MODAL (1 QUOTATION INCLUDED)
+       ========================================================================== -->
+  <div class="doc-modal-overlay" id="trialModal">
+    <div class="doc-modal-container" style="max-width: 520px;">
+      <div class="doc-modal-bar">
+        <div class="doc-modal-title"><span>⚡ START 1-QUOTE FREE STUDIO TRIAL</span></div>
+        <button class="close-btn" onclick="closeTrialModal()">&times;</button>
+      </div>
+      <div class="doc-modal-body">
+        <div style="background: rgba(197, 160, 89, 0.1); border: 1px solid var(--accent-gold-border); border-radius: var(--radius-md); padding: 1rem; margin-bottom: 1.25rem;">
+          <div style="font-size: 0.85rem; font-weight: 800; color: var(--accent-gold-hover); margin-bottom: 0.25rem;">🎁 Instant Free Trial Account</div>
+          <div style="font-size: 0.775rem; color: var(--text-secondary); line-height: 1.4;">
+            Get immediate zero-setup access with <strong>1 Full Architectural Quotation</strong> included. Test 3D items, rooms, discounts, and high-res PDF generation!
+          </div>
+        </div>
+
+        <form onsubmit="handleTrialSignup(event)">
+          <div class="modal-form-grid">
+            <div class="form-group full-width">
+              <label class="form-label">YOUR INTERIOR STUDIO / BRAND NAME</label>
+              <input type="text" id="trialStudioName" class="form-control" placeholder="e.g. Zen Design Studio" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">DESIGNER / OWNER NAME</label>
+              <input type="text" id="trialOwnerName" class="form-control" placeholder="e.g. Rahul Patel" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">OFFICIAL EMAIL ADDRESS</label>
+              <input type="email" id="trialEmail" class="form-control" placeholder="rahul@zenstudio.in" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">PHONE / WHATSAPP NUMBER</label>
+              <input type="tel" id="trialPhone" class="form-control" placeholder="+91 98765 00000" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">CREATE PASSWORD</label>
+              <input type="password" id="trialPassword" class="form-control" placeholder="••••••••" required>
+            </div>
+          </div>
+          <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 1.5rem;">
+            <button type="button" class="btn btn-outline" onclick="closeTrialModal()">CANCEL</button>
+            <button type="submit" class="btn btn-gold">🚀 LAUNCH FREE TRIAL WORKSPACE</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       FREE TRIAL EXPIRED / UPGRADE POPUP MODAL (1-QUOTE LIMIT LOCK)
+       ========================================================================== -->
+  <div class="doc-modal-overlay" id="trialExpiredModal">
+    <div class="confirm-modal-box" style="max-width: 540px; text-align: center; border: 1.5px solid rgba(239, 68, 68, 0.4); box-shadow: 0 10px 40px rgba(0,0,0,0.5);">
+      <div class="confirm-icon-circle" style="background: rgba(239, 68, 68, 0.15); color: #EF4444; font-size: 2.25rem; margin: 0 auto 1rem auto; width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(239, 68, 68, 0.3);">⚠️</div>
+      <h3 class="confirm-title" style="font-size: 1.55rem; font-weight: 800; color: #EF4444; margin-bottom: 0.5rem;">તમારો ફ્રી ટ્રાયલ પૂરો થઈ ગયો છે!</h3>
+      <p style="font-size: 0.95rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.5rem;">
+        Free Trial Limit Reached (1/1 Free Quotation Used)
+      </p>
+      <p class="confirm-desc" style="margin-bottom: 1.25rem; font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6;">
+        તમે તમારા એકાઉન્ટમાં ૧ ફ્રી ક્વોટેશન બનાવી લીધું છે. હવે આગળ નવા ક્વોટેશન્સ બનાવવા, ડુપ્લિકેટ કરવા કે અનલિમિટેડ પીડીએફ એક્સપોર્ટ કરવા માટે <strong>કૃપા કરીને પ્રાઇસિંગ પ્લાન ખરીદો</strong>.
+      </p>
+
+      <div style="background: var(--bg-surface-elevated); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.25rem; text-align: left; margin-bottom: 1.5rem;">
+        <div style="font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: var(--accent-gold); margin-bottom: 0.5rem;">👑 અનલિમિટેડ પ્લાનમાં શું મળશે? (UNLOCK ALL FEATURES):</div>
+        <ul style="font-size: 0.825rem; color: var(--text-primary); line-height: 1.7; list-style: none; padding: 0; margin: 0;">
+          <li>✨ <strong>અનલિમિટેડ ક્વોટેશન્સ</strong> અને રૂમ-બાય-રૂમ એસ્ટીમેટ્સ</li>
+          <li>✨ <strong>તમારો પોતાનો લોગો અને સહી</strong> વાળી હાઈ-રેઝોલ્યુશન PDF</li>
+          <li>✨ <strong>૧-ક્લિક વોટ્સએપ ક્લાયન્ટ પીચ</strong> અને પેમેન્ટ રીમાઇન્ડર્સ</li>
+          <li>✨ <strong>મલ્ટી-ડિવાઇસ રિયલ-ટાઇમ ક્લાઉડ સિંક</strong> (મોબાઈલ + લેપટોપ)</li>
+        </ul>
+      </div>
+
+      <div class="confirm-actions" style="gap: 0.75rem; flex-wrap: wrap;">
+        <button class="btn btn-outline" onclick="closeTrialExpiredModal()" style="flex: 1;">હાલનું ક્વોટેશન જુઓ</button>
+        <button class="btn btn-gold" onclick="closeTrialExpiredModal(); switchView('pricing');" style="flex: 1.3; font-weight: 800;">👑 પ્લાન ખરીદો (View Plans)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       SUBSCRIPTION PLAN EXPIRED MODAL
+       ========================================================================== -->
+  <div class="doc-modal-overlay" id="planExpiredModal">
+    <div class="confirm-modal-box" style="max-width: 540px; text-align: center; border: 1.5px solid rgba(245, 158, 11, 0.4); box-shadow: 0 10px 40px rgba(0,0,0,0.5);">
+      <div class="confirm-icon-circle" style="background: rgba(245, 158, 11, 0.15); color: #F59E0B; font-size: 2.25rem; margin: 0 auto 1rem auto; width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(245, 158, 11, 0.3);">⏳</div>
+      <h3 class="confirm-title" style="font-size: 1.55rem; font-weight: 800; color: #F59E0B; margin-bottom: 0.5rem;">સબ્સ્ક્રિપ્શન પ્લાન સમાપ્ત થયેલ છે</h3>
+      <p style="font-size: 0.95rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.5rem;">
+        Subscription Plan Expired (Read-Only Mode Active)
+      </p>
+      <p class="confirm-desc" style="margin-bottom: 1.25rem; font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6;" id="planExpiredModalDesc">
+        તમારો સબ્સ્ક્રિપ્શન પ્લાન પૂર્ણ થઈ ગયો છે. તમારા અગાઉના ડેટા સુરક્ષિત છે (Read-Only). નવા ફેરફારો સેવ કરવા અને પીડીએફ ડાઉનલોડ કરવા માટે કૃપા કરીને તમારો પ્લાન રીન્યુ કરો.
+      </p>
+
+      <div class="confirm-actions" style="gap: 0.75rem; flex-wrap: wrap;">
+        <button class="btn btn-outline" onclick="closePlanExpiredModal()" style="flex: 1;">બંધ કરો (Close)</button>
+        <button class="btn btn-gold" onclick="closePlanExpiredModal(); switchView('pricing');" style="flex: 1.3; font-weight: 800;">👑 પ્લાન રીન્યુ કરો (Renew Plan)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       ACCOUNT DEACTIVATED MODAL
+       ========================================================================== -->
+  <div class="doc-modal-overlay" id="accountDeactivatedModal">
+    <div class="confirm-modal-box" style="max-width: 540px; text-align: center; border: 1.5px solid rgba(239, 68, 68, 0.4); box-shadow: 0 10px 40px rgba(0,0,0,0.5);">
+      <div class="confirm-icon-circle" style="background: rgba(239, 68, 68, 0.15); color: #EF4444; font-size: 2.25rem; margin: 0 auto 1rem auto; width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(239, 68, 68, 0.3);">🚫</div>
+      <h3 class="confirm-title" style="font-size: 1.55rem; font-weight: 800; color: #EF4444; margin-bottom: 0.5rem;">એકાઉન્ટ નિષ્ક્રિય કરેલ છે</h3>
+      <p style="font-size: 0.95rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.5rem;">
+        Account Suspended / Deactivated
+      </p>
+      <p class="confirm-desc" style="margin-bottom: 1.25rem; font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6;" id="accountDeactivatedModalDesc">
+        આ સ્ટુડિયો એકાઉન્ટ સિસ્ટમ એડમિનિસ્ટ્રેટર દ્વારા નિષ્ક્રિય કરવામાં આવ્યું છે. તમામ એક્સેસ બ્લોક છે. વધુ સહાય માટે એડમિનનો સંપર્ક કરો.
+      </p>
+
+      <div class="confirm-actions" style="gap: 0.75rem; flex-wrap: wrap;">
+        <button class="btn btn-danger" onclick="closeAccountDeactivatedModal(); handleLogout();" style="flex: 1; font-weight: 800;">લૉગ આઉટ કરો (Log Out)</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ==========================================================================
+       BHK PACKAGE TEMPLATE CUSTOMIZER MODAL (CUSTOM DECOR, FINISH & MATERIAL ITEMS)
+       ========================================================================== -->
+  <div class="doc-modal-overlay" id="bhkPackageCustomizerModal">
+    <div class="doc-modal-container" style="max-width: 900px; width: 95vw;">
+      <div class="doc-modal-bar">
+        <div class="doc-modal-title"><span id="bhkCustomizerTitle">✏️ CUSTOMIZE BHK PACKAGE TEMPLATE</span></div>
+        <button class="close-btn" onclick="closeBHKPackageModal()">&times;</button>
+      </div>
+      <div class="doc-modal-body" style="padding: 1.5rem;">
+        <form onsubmit="saveBHKPackageTemplate(event)">
+          <input type="hidden" id="bhkPackageKey">
+          <input type="hidden" id="bhkPackageTier">
+          
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.25rem;">
+            <div class="form-group">
+              <label class="form-label">PACKAGE TITLE *</label>
+              <input type="text" id="bhkPackageTitle" class="form-control" required style="font-weight: 700;">
+            </div>
+            <div class="form-group">
+              <label class="form-label">SPECIFICATION TIER</label>
+              <input type="text" id="bhkPackageTierBadge" class="form-control" readonly style="background: var(--bg-primary); font-weight: 700; color: var(--accent-gold);">
+            </div>
+            <div class="form-group full-width" style="grid-column: span 2;">
+              <label class="form-label">PACKAGE DESCRIPTION / HIGHLIGHTS</label>
+              <input type="text" id="bhkPackageDesc" class="form-control" placeholder="Key materials, wood grade, paint, and hardware specs">
+            </div>
+          </div>
+
+          <div style="margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center;">
+            <label class="form-label" style="margin: 0; font-weight: 800; font-size: 0.85rem; color: var(--accent-gold);">
+              ROOM SECTIONS, DECOR & FINISH ITEMS
+            </label>
+            <button type="button" class="btn btn-outline-gold btn-xs" onclick="addCustomSectionToBHKPackage()">+ Add Room Section</button>
+          </div>
+
+          <!-- Package Sections Container -->
+          <div id="bhkPackageSectionsList" style="max-height: 340px; overflow-y: auto; display: flex; flex-direction: column; gap: 1rem; padding-right: 0.5rem;"></div>
+
+          <!-- Package-Specific Scope of Work & Don'ts -->
+          <div style="margin-top: 1.25rem; background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-sm); padding: 1.15rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; flex-wrap: wrap; gap: 0.5rem;">
+              <div>
+                <strong style="font-size: 0.85rem; color: var(--text-primary);">Contractual Scope & Exclusions for this Package</strong>
+                <p style="font-size: 0.725rem; color: var(--text-muted); margin: 2px 0 0 0;">Whenever you generate a quotation using this package, these inclusions and exclusions will automatically populate.</p>
+              </div>
+              <button type="button" class="btn btn-outline btn-xs" onclick="resetBHKPackageScopeToStudioDefaults()">🔄 Load Studio Defaults</button>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label" style="color: #166534; font-weight: 800; font-size: 0.75rem;">✓ SCOPE OF WORK INCLUDED (INCLUSIONS)</label>
+                <textarea id="bhkPackageScopeInclusions" class="form-control" rows="4" style="font-size: 0.775rem;" placeholder="• 3D Architectural Photorealistic Renders&#10;• IS:710 Marine Grade Plywood & 1mm Textured Laminates&#10;• Saint-Gobain Gypsum Designer Ceilings&#10;• Asian Paints Royale Luxury Emulsion Paint&#10;• Dedicated Site Supervisor & Deep Cleaning"></textarea>
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label" style="color: #991B1B; font-weight: 800; font-size: 0.75rem;">✗ OUT OF SCOPE / EXCLUSIONS (DON'TS)</label>
+                <textarea id="bhkPackageScopeExclusions" class="form-control" rows="4" style="font-size: 0.775rem;" placeholder="• Major Structural Demolition or RCC Column Alterations&#10;• Loose Soft Furnishings, Curtains, Rugs & Mattresses&#10;• Direct Electronic Kitchen Appliances (TV, Refrigerator, Chimney)&#10;• Society NOC, Municipal / Government Meter Approval Fees&#10;• Civil Alterations Outside Demarcated Flat Boundary"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+            <button type="button" class="btn btn-outline btn-sm" onclick="resetBHKPackageToDefault()">🔄 Reset to Factory Defaults</button>
+            <div style="display: flex; gap: 0.75rem;">
+              <button type="button" class="btn btn-outline" onclick="closeBHKPackageModal()">CANCEL</button>
+              <button type="submit" class="btn btn-gold">💾 SAVE PACKAGE TEMPLATE</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+
+
+  <!-- App Core Bundle & PDF Engine -->
+  <script src="/html2pdf.bundle.min.js?v=3.2" defer></script>
+  <script src="/app.min.js?v=3.2" defer></script>
+</body>
+</html>

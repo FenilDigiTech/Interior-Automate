@@ -1,0 +1,43 @@
+==============================================================================
+INTERIOR AUTOMATE - HOSTING UPLOAD & SETUP GUIDE
+Developed by: FeSan InfoTech
+==============================================================================
+
+THIS ZIP FILE CONTAINS THE COMPLETE PRODUCTION WEB APPLICATION:
+1. index.html       - Full SaaS Web Application (Landing, Admin, Studio Workspace)
+2. index.php        - PHP Compatibility Wrapper (for cPanel, Hostinger, Apache)
+3. style.css        - Luxury Dark & Light Architecture Design System
+4. app.js           - Complete JS Engine, 18% GST, 3D Quotation Builder & CRM
+5. .htaccess        - Performance & Caching Rules for Web Hosting
+6. assets/          - High-Resolution Brand Graphics, Logo & Project Renders
+7. granvella_logo.jpg - Granvella Living Official Brand Mark
+
+------------------------------------------------------------------------------
+HOW TO UPLOAD TO CPANEL / HOSTINGER / GODADDY (STEP-BY-STEP):
+------------------------------------------------------------------------------
+1. Log in to your Web Hosting Control Panel (cPanel / Hostinger hPanel).
+2. Open "File Manager" and navigate to "public_html" (or your subdomain directory).
+3. Click "Upload" and select "interior-automate-production.zip".
+4. Right-click the uploaded ZIP file and click "Extract".
+5. Done! Open your domain in any web browser to see your website live!
+
+------------------------------------------------------------------------------
+CREDENTIALS:
+------------------------------------------------------------------------------
+1. SUPER ADMIN MASTER LOGIN:
+   - Shortcut: Cmd + Shift + A (Mac) / Ctrl + Shift + A (Windows) -> PIN: 2255
+   - Email: adminfenilpatel@gmail.com
+   - Password: D290882fbpatel
+
+2. GRANVELLA LIVING (LIFETIME VIP DIAMOND ACCOUNT):
+   - Email: patelgrency99@gmail.com
+   - Password: genup1727
+   - Status: Diamond Royal Lifetime License (Permanent, No Expiry)
+
+3. DEDICATED RAZORPAY PAYMENT GATEWAYS:
+   - Silver Plan (Monthly - ₹ 1,000): https://rzp.io/rzp/PoykWd5
+   - Gold Plan (Annual - ₹ 10,000): https://rzp.io/rzp/bSdGYXKc
+   - Platinum Plan (10 Years - ₹ 50,000): https://rzp.io/rzp/BuKL9kW
+   - Diamond Plan (Lifetime - ₹ 1,00,000): https://rzp.io/rzp/gAMu6SBb
+
+==============================================================================

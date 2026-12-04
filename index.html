@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  
+  <!-- Official Interior Automate Favicon & App Icons -->
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=3.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=3.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=3.0">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3.0">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=3.0">
+
+  <!-- Open Graph / WhatsApp / Google Search Rich Preview Logo -->
+  <meta property="og:title" content="Interior Automate — AI Studio OS & Quotation Engine">
+  <meta property="og:description" content="Next-gen SaaS platform for Interior Designers, Architects & Studios. 1-Click Quotation Generator, Client CRM & PDF Reports.">
+  <meta property="og:image" content="https://interiorautomate.com/assets/interior_logo.webp">
+  <meta property="og:url" content="https://interiorautomate.com/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://interiorautomate.com/assets/interior_logo.webp">
+
+    <title>Interior Automate — Architectural CRM & Quotation SaaS</title>
+  <meta name="description" content="India's premier SaaS for interior designers & architects. Generate instant 1-click quotations, 18% GST proposals, manage CRM leads, and export PDF estimates.">
+  <link rel="canonical" href="https://interiorautomate.com/">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <!-- Google Search Console Verification -->
+  <meta name="google-site-verification" content="ABw3saHKg8vjZf9FwSuKm_9HLJHKeaS1BUIrd-djP0M">
+
+  <!-- DNS Preconnect for Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Google Fonts with font-display: swap -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+
+  <!-- Instant Theme Script (Pre-render) -->
+  <script>
+    (function() {
+      var saved = localStorage.getItem('INTERIOR_THEME') || 'light';
+      document.documentElement.setAttribute('data-theme', saved);
+    })();
+  </script>
+
+  <!-- Master Stylesheet (Loaded directly to eliminate CLS 0.779 to 0.00) -->
+  <link rel="stylesheet" href="/style.min.css?v=3.2">
+
+  <!-- Google Search Console & Mobile Snippet Official Brand Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Interior Automate",
+    "url": "https://interiorautomate.com",
+    "logo": "https://interiorautomate.com/assets/interior_logo.webp",
+    "image": "https://interiorautomate.com/assets/interior_logo.webp",
+    "description": "AI Studio OS & Automated Quotation Engine for Interior Designers, Architects & Studios"
+  }
+  </script>
+
+  <!-- Web App Manifest for Google Mobile Search -->
+  <link rel="manifest" href="/site.webmanifest">
+
+</head>
+
+<body data-theme="dark">
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- CUSTOM IN-APP CONFIRMATION MODAL -->
+  <div class="doc-modal-overlay" id="customConfirmModal">
+    <div class="confirm-modal-box">
+      <div class="confirm-icon-circle" id="confirmIcon">⚠️</div>
+      <h3 class="confirm-title" id="confirmTitle">Confirm Action</h3>
+      <p class="confirm-desc" id="confirmMessage">Are you sure you want to proceed?</p>
+      <div class="confirm-actions">
+        <button class="btn btn-outline" id="confirmCancelBtn">Cancel</button>
+        <button class="btn btn-gold" id="confirmAcceptBtn">Yes, Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-wrapper active" id="pageLanding">
+
+    <!-- PUBLIC TOP NAVBAR -->
+    <nav class="landing-nav">
+      <a href="#" class="brand-logo-wrap" onclick="window.scrollTo(0,0); return false;">
+        <div class="brand-icon-box">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 17 12 22 22 17"></polyline>
+            <polyline points="2 12 12 17 22 12"></polyline>
+          </svg>
+        </div>
+        <div class="brand-title-text">
+          <span class="brand-name-main">Interior <span>Automate</span></span>
+          <span class="brand-tagline-sub">AI Studio OS & Estimates</span>
+        </div>
+      </a>
+
+      <!-- DESKTOP NAV LINKS (Real Clean URLs) -->
+      <ul class="nav-links">
+        <li><a href="/" class="nav-link-item active">Home</a></li>
+        <li><a href="/features" class="nav-link-item">Features</a></li>
+        <li><a href="/bhk-guide" class="nav-link-item">BHK Guide</a></li>
+        <li><a href="/pricing" class="nav-link-item">Pricing</a></li>
+        <li><a href="/testimonials" class="nav-link-item">Reviews</a></li>
+        <li><a href="/faq" class="nav-link-item">FAQ</a></li>
+        <li><a href="/about" class="nav-link-item">About</a></li>
+        <li><a href="/contact" class="nav-link-item">Contact</a></li>
+      </ul>
+
+      <!-- DESKTOP ACTIONS -->
+      <div class="landing-nav-actions">
+        <button class="theme-toggle-btn" onclick="toggleTheme()" title="Toggle Light / Dark Mode">🌓</button>
+        <button class="btn btn-outline-gold btn-sm" onclick="openTrialModal()">
+          <span>Free Demo (1 Quote)</span>
+        </button>
+        <button class="btn btn-outline btn-sm" onclick="openLoginModal('user')">
+          <span>Studio Login</span>
+        </button>
+        <button class="btn btn-gold btn-sm" onclick="openSignupModal()">
+          <span>Sign Up</span>
+        </button>
+      </div>
+
+      <!-- MOBILE 3-LINE HAMBURGER BUTTON -->
+      <button class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileNavMenu()" aria-label="Toggle Navigation Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- MOBILE DROPDOWN DRAWER -->
+      <div class="mobile-nav-drawer" id="mobileNavDrawer" style="display: none;">
+        <a href="/" class="mobile-nav-item" onclick="closeMobileNavMenu()">Home</a>
+        <a href="/features" class="mobile-nav-item" onclick="closeMobileNavMenu()">Features Suite</a>
+        <a href="/bhk-guide" class="mobile-nav-item" onclick="closeMobileNavMenu()">BHK Scope Guide</a>
+        <a href="/pricing" class="mobile-nav-item" onclick="closeMobileNavMenu()">SaaS Pricing</a>
+        <a href="/testimonials" class="mobile-nav-item" onclick="closeMobileNavMenu()">Studio Reviews</a>
+        <a href="/faq" class="mobile-nav-item" onclick="closeMobileNavMenu()">FAQ</a>
+        <a href="/contact" class="mobile-nav-item" onclick="closeMobileNavMenu()">Contact Us</a>
+        
+        <div style="display: flex; gap: 0.75rem; margin-top: 0.5rem; padding-top: 0.75rem; border-top: 1px solid var(--border-light);">
+          <button class="btn btn-outline btn-sm" style="flex: 1; justify-content: center;" onclick="closeMobileNavMenu(); openLoginModal('user');">
+            <span>Studio Login</span>
+          </button>
+          <button class="btn btn-gold btn-sm" style="flex: 1; justify-content: center;" onclick="closeMobileNavMenu(); openSignupModal();">
+            <span>Sign Up</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- LANDING HERO SECTION WITH LIVE ESTIMATOR SHOWCASE -->
+    <header class="landing-hero-section">
+      <div class="hero-pill-tag">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+        </svg>
+        <span>AI Studio OS • Automated Estimation Engine</span>
+      </div>
+
+      <h1 class="landing-hero-title">
+        The All-In-One AI Platform to <span>Automate Quotations</span>, CRM & Projects
+      </h1>
+
+      <p class="landing-hero-sub">
+        Generate detailed room-by-room architectural quotations in 10 seconds, track milestone cashflow, manage client leads on WhatsApp, and export client-ready executive PDFs.
+      </p>
+
+      <div class="hero-cta-group">
+        <button class="btn btn-gold btn-lg" onclick="openTrialModal()">
+          <span>Try 1-Quote Free Demo</span>
+        </button>
+        <button class="btn btn-outline btn-lg" onclick="openLoginModal('user')">
+          <span>Studio Sign In</span>
+        </button>
+        <a href="#pricing" class="btn btn-outline-gold btn-lg" style="text-decoration: none;">
+          <span>View Pricing Plans</span>
+        </a>
+      </div>
+
+      <!-- HERO LIVE ARCHITECTURAL ESTIMATION SHOWCASE -->
+      <div class="hero-estimate-showcase" id="heroEstimatorWidget">
+        <div class="showcase-header-bar">
+          <div class="showcase-title-wrap">
+            <div class="showcase-icon-badge">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="3" y1="9" x2="21" y2="9"></line>
+                <line x1="9" y1="21" x2="9" y2="9"></line>
+              </svg>
+            </div>
+            <div>
+              <div class="showcase-project-name">Live Quotation Simulator</div>
+              <div class="showcase-meta-tags">
+                <span class="meta-tag-pill">Turnkey Residential</span>
+                <span class="meta-tag-pill" id="heroCarpetArea">1350 - 1650 Sq.Ft</span>
+                <span class="meta-tag-pill" style="color: var(--accent-emerald); font-weight: 800;">✓ Ready for Client Sign-off</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- FINISH QUALITY CHIPS -->
+          <div class="hero-quality-chips-group">
+            <button class="hero-quality-chip" data-quality="economy" onclick="selectHeroQuality('economy')">Economy</button>
+            <button class="hero-quality-chip active" data-quality="premium" onclick="selectHeroQuality('premium')">Royale IS:710</button>
+            <button class="hero-quality-chip" data-quality="luxury" onclick="selectHeroQuality('luxury')">Italian Luxury</button>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE CONTROLS ROW -->
+        <div class="hero-controls-row">
+          <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+            <span style="font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.05em;">Select Typology:</span>
+            <div class="hero-bhk-chips-group">
+              <button class="hero-bhk-chip" data-bhk="1BHK" onclick="selectHeroBhk('1BHK')">1 BHK</button>
+              <button class="hero-bhk-chip" data-bhk="2BHK" onclick="selectHeroBhk('2BHK')">2 BHK</button>
+              <button class="hero-bhk-chip active" data-bhk="3BHK" onclick="selectHeroBhk('3BHK')">3 BHK</button>
+              <button class="hero-bhk-chip" data-bhk="4BHK" onclick="selectHeroBhk('4BHK')">4 BHK</button>
+              <button class="hero-bhk-chip" data-bhk="Villa" onclick="selectHeroBhk('Villa')">Heritage Villa</button>
+            </div>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 0.5rem;">
+            <span style="font-size: 0.75rem; font-weight: 700; color: var(--text-secondary);">18% GST (CGST/SGST)</span>
+            <button id="heroGstToggle" class="btn btn-outline btn-sm active" style="padding: 0.25rem 0.65rem; font-size: 0.75rem;" onclick="toggleHeroGst()">
+              <span>Toggle Tax</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- SHOWCASE BODY GRID -->
+        <div class="showcase-body-grid">
+          <!-- ROOM BREAKDOWN LIST -->
+          <div class="hero-rooms-container" id="heroEstRoomList">
+            <!-- Dynamic Room Rows Injected via JS -->
+          </div>
+
+          <!-- SUMMARY & MILESTONES CARD -->
+          <div class="hero-summary-card">
+            <div>
+              <div class="summary-metric-row">
+                <span>Taxable Scope Subtotal:</span>
+                <strong id="heroEstSubtotal" style="color: var(--text-primary); font-size: 0.95rem;">₹ 18.50 L</strong>
+              </div>
+              <div class="summary-metric-row" id="heroEstGstRow">
+                <span>GST @ 18% (9% CGST + 9% SGST):</span>
+                <strong id="heroEstGstAmount" style="color: var(--accent-gold); font-size: 0.85rem;">+ ₹ 3.33 L (18%)</strong>
+              </div>
+
+              <div class="summary-metric-row total-highlight">
+                <span style="font-weight: 800; color: var(--text-primary);">Grand Total (All-Inclusive):</span>
+                <div class="summary-grand-total" id="heroEstGrandTotal">₹ 21.83 Lakhs</div>
+              </div>
+
+              <!-- 5-STAGE MILESTONE CASHFLOW BAR -->
+              <div class="hero-milestones-box">
+                <div class="milestones-title">
+                  <span>6-Stage Milestone Cashflow</span>
+                  <span style="color: var(--accent-gold); font-weight: 800;">Auto-Disbursed</span>
+                </div>
+                <div class="milestones-bar-track">
+                  <div class="milestones-bar-seg seg-1" title="15% Booking Token"></div>
+                  <div class="milestones-bar-seg seg-2" title="35% Carpentry Skeleton"></div>
+                  <div class="milestones-bar-seg seg-3" title="25% Laminate & Acrylic"></div>
+                  <div class="milestones-bar-seg seg-4" title="15% Paint & False Ceiling"></div>
+                  <div class="milestones-bar-seg seg-5" title="10% Final Handover"></div>
+                </div>
+                <div class="milestone-values-row">
+                  <span>Booking: <strong id="heroMs1">₹ 2.77 L</strong></span>
+                  <span>Carpentry: <strong id="heroMs2">₹ 6.47 L</strong></span>
+                  <span>Handover: <strong id="heroMs3">₹ 1.85 L</strong></span>
+                </div>
+              </div>
+            </div>
+
+            <button class="btn btn-gold btn-sm" style="width: 100%; justify-content: center; padding: 0.75rem;" onclick="openTrialModal()">
+              <span>Export Branded PDF Proposal</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRUST STRIP WITH SVG ICONS -->
+      <div style="margin-top: 3rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.85rem;">
+        <div style="display: flex; align-items: center; gap: 0.5rem; background: var(--bg-surface-elevated); border: 1px solid var(--border-light); padding: 0.45rem 0.95rem; border-radius: 9999px; font-size: 0.775rem; font-weight: 700; color: var(--text-primary); box-shadow: var(--shadow-xs);">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color: var(--accent-gold);"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+          10-Second Room Estimates
+        </div>
+        <div style="display: flex; align-items: center; gap: 0.5rem; background: var(--bg-surface-elevated); border: 1px solid var(--border-light); padding: 0.45rem 0.95rem; border-radius: 9999px; font-size: 0.775rem; font-weight: 700; color: var(--text-primary); box-shadow: var(--shadow-xs);">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color: var(--accent-emerald);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          100% Dispute-Free Scope & Don'ts
+        </div>
+        <div style="display: flex; align-items: center; gap: 0.5rem; background: var(--bg-surface-elevated); border: 1px solid var(--border-light); padding: 0.45rem 0.95rem; border-radius: 9999px; font-size: 0.775rem; font-weight: 700; color: var(--text-primary); box-shadow: var(--shadow-xs);">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color: var(--accent-gold);"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+          18% GST & Tax Invoice Ready
+        </div>
+        <div style="display: flex; align-items: center; gap: 0.5rem; background: var(--bg-surface-elevated); border: 1px solid var(--border-light); padding: 0.45rem 0.95rem; border-radius: 9999px; font-size: 0.775rem; font-weight: 700; color: var(--text-primary); box-shadow: var(--shadow-xs);">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color: #3B82F6;"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+          6-Stage Milestone Cashflow
+        </div>
+        <div style="display: flex; align-items: center; gap: 0.5rem; background: var(--bg-surface-elevated); border: 1px solid var(--border-light); padding: 0.45rem 0.95rem; border-radius: 9999px; font-size: 0.775rem; font-weight: 700; color: var(--text-primary); box-shadow: var(--shadow-xs);">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color: #10B981;"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+          1-Click WhatsApp CRM
+        </div>
+      </div>
+    </header>
+
+    <!-- COMPREHENSIVE 12-FEATURE STUDIO SUITE (BENTO GRID) -->
+    <section class="landing-section" id="features">
+      <div class="section-head-center">
+        <span class="badge badge-gold" style="margin-bottom: 0.5rem;">COMPREHENSIVE STUDIO SUITE</span>
+        <h2>Everything Your Interior Studio Needs to Scale</h2>
+        <p>Engineered specifically for Indian interior designers, turnkey contractors, and architectural practices.</p>
+      </div>
+
+      <div class="bento-features-grid">
+        <!-- BENTO CARD 1: 1-Click Estimator (Wide 8-Col) -->
+        <div class="bento-card bento-col-8">
+          <div>
+            <div class="bento-icon-badge">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+            </div>
+            <h3 class="bento-card-title">1-Click Smart Quotation Engine</h3>
+            <p class="bento-card-desc">Generate room-by-room architectural quotations in seconds with pre-loaded BHK templates. Standardized with IS:710 Marine Plywood, 1mm laminates, Hafele hardware, and Asian Paints Royale.</p>
+          </div>
+          <div class="bento-preview-chips">
+            <span class="bento-chip">Living & Foyer</span>
+            <span class="bento-chip">Modular Kitchen</span>
+            <span class="bento-chip">Master Suite</span>
+            <span class="bento-chip">Cove Lighting</span>
+            <span class="bento-chip">Asian Paints Royale</span>
+          </div>
+        </div>
+
+        <!-- BENTO CARD 2: Executive PDF Proposals (4-Col) -->
+        <div class="bento-card bento-col-4">
+          <div>
+            <div class="bento-icon-badge">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            </div>
+            <h3 class="bento-card-title">Executive PDF Proposals</h3>
+            <p class="bento-card-desc">Export client-ready PDFs with your studio brand logo, GSTIN, digital author signature, and official seal.</p>
+          </div>
+          <div class="bento-preview-chips">
+            <span class="bento-chip">High-Res Vector</span>
+            <span class="bento-chip">Digital Seal Pad</span>
+          </div>
+        </div>
+
+        <!-- BENTO CARD 3: 18% GST Engine (4-Col) -->
+        <div class="bento-card bento-col-4">
+          <div>
+            <div class="bento-icon-badge">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+            </div>
+            <h3 class="bento-card-title">18% GST Tax Invoice Engine</h3>
+            <p class="bento-card-desc">1-Click toggle to calculate 9% CGST + 9% SGST with separate taxable breakdown or tax-exempt estimates.</p>
+          </div>
+          <div class="bento-preview-chips">
+            <span class="bento-chip">Tax Invoice Mode</span>
+            <span class="bento-chip">Exempt Toggle</span>
+          </div>
+        </div>
+
+        <!-- BENTO CARD 4: Scope & Don'ts Contract Protector (8-Col) -->
+        <div class="bento-card bento-col-8">
+          <div>
+            <div class="bento-icon-badge">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            </div>
+            <h3 class="bento-card-title">Scope of Work & Don'ts Contract Protector</h3>
+            <p class="bento-card-desc">Prevent on-site arguments and scope creep. Define explicit Inclusions (What We Do) and Exclusions (Don'ts / Out of Scope) printed in a prominent 2-column format on every client proposal.</p>
+          </div>
+          <div class="bento-preview-chips">
+            <span class="bento-chip">2-Column Layout</span>
+            <span class="bento-chip">Zero Scope Disputes</span>
+            <span class="bento-chip">Custom Legal Clauses</span>
+          </div>
+        </div>
+
+        <!-- BENTO CARD 5: Visual CRM Kanban (6-Col) -->
+        <div class="bento-card bento-col-6">
+          <div>
+            <div class="bento-icon-badge">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+            </div>
+            <h3 class="bento-card-title">Visual CRM Kanban Pipeline</h3>
+            <p class="bento-card-desc">Track client leads across 4 clear project stages: New Inquiry → 3D Design → Proposal Sent → Project Approved.</p>
+          </div>
+          <div class="bento-preview-chips">
+            <span class="bento-chip">Lead Tracking</span>
+            <span class="bento-chip">Stage Progress</span>
+          </div>
+        </div>
+
+        <!-- BENTO CARD 6: Milestone Payment Collections (6-Col) -->
+        <div class="bento-card bento-col-6">
+          <div>
+            <div class="bento-icon-badge">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+            </div>
+            <h3 class="bento-card-title">Milestone Payment Collections</h3>
+            <p class="bento-card-desc">Auto-disburse 6 stage payments (15% Booking, 35% Carpentry, 25% Laminate, 15% Paint, 10% Handover) with instant receipt receipts.</p>
+          </div>
+          <div class="bento-preview-chips">
+            <span class="bento-chip">6 Disbursement Stages</span>
+            <span class="bento-chip">Cashflow Clarity</span>
+          </div>
+        </div>
+
+        <!-- BENTO CARD 7: Stage-Aware WhatsApp CRM (4-Col) -->
+        <div class="bento-card bento-col-4">
+          <div>
+            <div class="bento-icon-badge">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+            </div>
+            <h3 class="bento-card-title">Stage-Aware WhatsApp CRM</h3>
+            <p class="bento-card-desc">6 curated client follow-up templates (Inquiry, 3D Ready, Proposal Pitch, Approved, Payment Due, Gujarati Pitch) for instant 1-click dispatch.</p>
+          </div>
+        </div>
+
+        <!-- BENTO CARD 8: Dynamic Coupons & Discounts (4-Col) -->
+        <div class="bento-card bento-col-4">
+          <div>
+            <div class="bento-icon-badge">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+            </div>
+            <h3 class="bento-card-title">Coupons & Studio Discounts</h3>
+            <p class="bento-card-desc">Create studio promo coupons (FESTIVE10, DIWALI25) with percentage or flat deductions automatically calculated on proposals.</p>
+          </div>
+        </div>
+
+        <!-- BENTO CARD 9: Scope Master Global Clauses (4-Col) -->
+        <div class="bento-card bento-col-4">
+          <div>
+            <div class="bento-icon-badge">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+            </div>
+            <h3 class="bento-card-title">Scope Master Global Clauses</h3>
+            <p class="bento-card-desc">Maintain a centralized master library of standard legal clauses with 1-click quick-insertion chips inside the Quotation Builder.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARCHITECTURAL BHK SPECIFICATION & TURNKEY MATRIX -->
+    <section class="landing-section" id="bhk-matrix" style="background: var(--bg-surface-elevated); border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light);">
+      <div class="section-head-center">
+        <span class="badge badge-gold" style="margin-bottom: 0.5rem;">ARCHITECTURAL MATRIX</span>
+        <h2>Standardized BHK Typology & Turnkey Scope Guide</h2>
+        <p>Pre-engineered cost estimations based on Indian metro standard rates (IS:710 Marine Ply, 1mm Laminates, Gyproc Ceilings & Asian Paints Royale).</p>
+      </div>
+
+      <div style="max-width: 1200px; margin: 0 auto; overflow-x: auto;">
+        <table class="app-data-table" style="background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-md); box-shadow: var(--shadow-xs);">
+          <thead>
+            <tr>
+              <th>TYPOLOGY / SCOPE</th>
+              <th>CARPET AREA</th>
+              <th>ROOM BREAKDOWN</th>
+              <th>CARPENTRY & JOINERY</th>
+              <th>CEILING & ROYALE PAINT</th>
+              <th>EST. TIMELINE</th>
+              <th>PRICE RANGE</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1 BHK Starter Home</strong></td>
+              <td>500 - 650 Sq.Ft</td>
+              <td>Living, Kitchen, 1 Bed, 1 Bath</td>
+              <td>TV Unit, Modular Kitchen, Sliding Wardrobe</td>
+              <td>Peripheral False Ceiling, Tractor Royale</td>
+              <td>25 - 35 Days</td>
+              <td><strong style="color: var(--accent-gold-hover);">₹ 4.5L – ₹ 6.8L</strong></td>
+            </tr>
+            <tr>
+              <td><strong>2 BHK Modern Minimalist</strong></td>
+              <td>850 - 1050 Sq.Ft</td>
+              <td>Living, Kitchen, 2 Beds, 2 Baths</td>
+              <td>Foyer Console, Acrylic Kitchen, 2 Wardrobes</td>
+              <td>Full Gypsum Cove Ceilings, Royale Matt</td>
+              <td>40 - 55 Days</td>
+              <td><strong style="color: var(--accent-gold-hover);">₹ 8.5L – ₹ 12.5L</strong></td>
+            </tr>
+            <tr style="background: rgba(197, 160, 89, 0.08); font-weight: 700;">
+              <td><strong>3 BHK Luxury Residence</strong> <span class="badge badge-gold" style="font-size: 0.65rem; margin-left: 4px;">Studio Choice</span></td>
+              <td>1350 - 1650 Sq.Ft</td>
+              <td>Foyer, Living, Dining, Kitchen, 3 Beds</td>
+              <td>Italian Marble Clad Wall, Tall Unit, Hydraulic Beds</td>
+              <td>Magnetic Track LEDs, Asian Paints Royale Luxury</td>
+              <td>60 - 75 Days</td>
+              <td><strong style="color: var(--accent-gold-hover);">₹ 15.5L – ₹ 22.8L</strong></td>
+            </tr>
+            <tr>
+              <td><strong>4 BHK Royal Penthouse</strong></td>
+              <td>2000 - 2600 Sq.Ft</td>
+              <td>Lounge, Mandir, Dining, Kitchen, 4 Beds</td>
+              <td>Veneer Fluted Louvers, Walk-in Wardrobes, PU Finish</td>
+              <td>Custom Acoustic Ceilings, Texture Stucco Walls</td>
+              <td>75 - 90 Days</td>
+              <td><strong style="color: var(--accent-gold-hover);">₹ 26.0L – ₹ 38.5L</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Luxury Heritage Villa</strong></td>
+              <td>3500+ Sq.Ft</td>
+              <td>Double Height Foyer, Home Theater, 5+ Beds</td>
+              <td>Solid Teak Accents, Automated Hardware, Bar Unit</td>
+              <td>Coffered Ceilings, PU Metallic Effects</td>
+              <td>90 - 120 Days</td>
+              <td><strong style="color: var(--accent-gold-hover);">₹ 45.0L – ₹ 85.0L+</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- VERIFIED ARCHITECT & STUDIO TESTIMONIALS (AUTO-SWITCHING MARQUEE) -->
+    <section class="landing-section" id="testimonials" style="background: var(--bg-surface); overflow: hidden;">
+      <div class="section-head-center">
+        <span class="badge badge-gold" style="margin-bottom: 0.5rem;">VERIFIED STUDIO REVIEWS</span>
+        <h2>Trusted by Leading Architecture & Interior Studios</h2>
+        <p>See how 500+ professional interior designers and turnkey practices across India scale their business with Interior Automate.</p>
+      </div>
+
+      <!-- AUTO-SWITCHING SIDE-BY-SIDE CONTINUOUS MARQUEE -->
+      <div class="reviews-marquee-container" id="reviewsMarqueeWrap">
+        <div class="reviews-marquee-track" id="reviewsMarqueeTrack">
+          <!-- CARD 1 -->
+          <div class="review-slide-card">
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+                <div style="color: #F59E0B; font-size: 0.95rem; letter-spacing: 2px;">★★★★★</div>
+                <span class="badge badge-approved" style="font-size: 0.65rem;">✓ Verified Studio</span>
+              </div>
+              <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; font-style: italic; margin-bottom: 1.25rem;">
+                "Earlier, making detailed 3BHK quotations took us 5 to 6 hours on Excel. With Interior Automate, we generate room-by-room client estimates in 30 seconds. The room cost summary and digital signature make our studio look like a top-tier corporate firm!"
+              </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.85rem; border-top: 1px solid var(--border-light); padding-top: 0.85rem;">
+              <div style="width: 42px; height: 42px; border-radius: 50%; background: rgba(197, 160, 89, 0.15); color: var(--accent-gold); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.95rem;">HS</div>
+              <div>
+                <strong style="font-size: 0.875rem; color: var(--text-primary); display: block;">Ar. Harshil Shah</strong>
+                <div style="font-size: 0.725rem; color: var(--text-muted);">Principal Architect, Studio Vistara (Ahmedabad)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CARD 2 -->
+          <div class="review-slide-card" style="border-color: rgba(197, 160, 89, 0.35);">
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+                <div style="color: #F59E0B; font-size: 0.95rem; letter-spacing: 2px;">★★★★★</div>
+                <span class="badge badge-approved" style="font-size: 0.65rem;">✓ Verified Studio</span>
+              </div>
+              <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; font-style: italic; margin-bottom: 1.25rem;">
+                "The Scope of Work & Don'ts 2-column feature is a life-saver! It completely stopped on-site arguments with clients about what was included. Our stage payment collections on WhatsApp are now 3x faster."
+              </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.85rem; border-top: 1px solid var(--border-light); padding-top: 0.85rem;">
+              <div style="width: 42px; height: 42px; border-radius: 50%; background: rgba(16, 185, 129, 0.1); color: var(--accent-emerald); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.95rem;">PS</div>
+              <div>
+                <strong style="font-size: 0.875rem; color: var(--text-primary); display: block;">Pooja Singhania</strong>
+                <div style="font-size: 0.725rem; color: var(--text-muted);">Founder & Lead Designer, Luxe Space (Mumbai)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CARD 3 -->
+          <div class="review-slide-card">
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+                <div style="color: #F59E0B; font-size: 0.95rem; letter-spacing: 2px;">★★★★★</div>
+                <span class="badge badge-approved" style="font-size: 0.65rem;">✓ Verified Studio</span>
+              </div>
+              <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; font-style: italic; margin-bottom: 1.25rem;">
+                "The 18% GST toggle with CGST/SGST breakdown and official company seal makes client contract sign-offs seamless. This is by far the best software built specifically for Indian turnkey contractors."
+              </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.85rem; border-top: 1px solid var(--border-light); padding-top: 0.85rem;">
+              <div style="width: 42px; height: 42px; border-radius: 50%; background: rgba(59, 130, 246, 0.1); color: #2563EB; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.95rem;">KP</div>
+              <div>
+                <strong style="font-size: 0.875rem; color: var(--text-primary); display: block;">Ketan Prajapati</strong>
+                <div style="font-size: 0.725rem; color: var(--text-muted);">Managing Director, Prajapati Turnkey Works (Surat)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CARD 4 -->
+          <div class="review-slide-card">
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+                <div style="color: #F59E0B; font-size: 0.95rem; letter-spacing: 2px;">★★★★★</div>
+                <span class="badge badge-approved" style="font-size: 0.65rem;">✓ Verified Studio</span>
+              </div>
+              <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; font-style: italic; margin-bottom: 1.25rem;">
+                "The WhatsApp CRM stage templates alone helped us close 8 luxury 3BHK turnkey contracts last month. Our client token closing rate skyrocketed by 40%!"
+              </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.85rem; border-top: 1px solid var(--border-light); padding-top: 0.85rem;">
+              <div style="width: 42px; height: 42px; border-radius: 50%; background: rgba(245, 158, 11, 0.1); color: #D97706; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.95rem;">BM</div>
+              <div>
+                <strong style="font-size: 0.875rem; color: var(--text-primary); display: block;">Bhavik Mehta</strong>
+                <div style="font-size: 0.725rem; color: var(--text-muted);">Co-Founder, UrbanCraft Living (Vadodara)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SAAS SUBSCRIPTION TIERS (2x2 BALANCED LUXURY GRID) -->
+    <section class="landing-section" id="pricing" style="background: var(--bg-surface-elevated); border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light);">
+      <div class="section-head-center">
+        <span class="badge badge-gold" style="margin-bottom: 0.5rem;">TRANSPARENT SUBSCRIPTION TIERS</span>
+        <h2>Simple, Powerful Studio Pricing</h2>
+        <p>Complete access to all architectural estimation engines, CRM pipelines, and white-label PDF features.</p>
+      </div>
+
+      <div class="pricing-grid-2x2">
+        <!-- TIER 1: SILVER PLAN -->
+        <div class="pricing-luxury-card tier-silver">
+          <div>
+            <div class="pricing-plan-title">Silver Plan</div>
+            <div class="pricing-validity-tag" style="background: var(--bg-surface-elevated); color: var(--text-secondary); border: 1px solid var(--border-light);">
+              VALIDITY: 1 MONTH (30 DAYS)
+            </div>
+
+            <div class="pricing-amount-headline">
+              ₹ 1,000 <span>/ month</span>
+            </div>
+            <p style="font-size: 0.785rem; color: var(--text-muted); margin-bottom: 1.25rem;">Flexible month-to-month license for solo architects & independent designers.</p>
+
+            <ul class="plan-features-list" style="font-size: 0.825rem; line-height: 1.5; margin-bottom: 1.5rem;">
+              <li><svg class="pricing-feature-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> <strong>Unlimited</strong> 3D Room-by-Room Quotations</li>
+              <li><svg class="pricing-feature-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> High-Resolution Branded PDF Proposals</li>
+              <li><svg class="pricing-feature-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> 18% GST (CGST/SGST) Tax Invoice Engine</li>
+              <li><svg class="pricing-feature-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Scope & Don'ts Contract Protection</li>
+              <li><svg class="pricing-feature-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> 6-Stage Milestone Payment Tracker</li>
+              <li><svg class="pricing-feature-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> 1-Click WhatsApp CRM Integration</li>
+            </ul>
+          </div>
+
+          <button class="btn btn-outline" style="width: 100%; justify-content: center; padding: 0.95rem; font-weight: 800; font-size: 0.9rem;" onclick="openSignupWithPlan('silver')">
+            <span>Buy Silver Plan (₹ 1,000)</span>
+          </button>
+        </div>
+
+        <!-- TIER 2: GOLD PLAN (FEATURED) -->
+        <div class="pricing-luxury-card tier-gold featured-gold">
+          <div>
+            <div class="pricing-badge-pill badge-gold-pill">MOST POPULAR • SAVE ₹ 2,000</div>
+
+            <div class="pricing-plan-title" style="color: var(--accent-gold-hover);">Gold Plan</div>
+            <div class="pricing-validity-tag" style="background: rgba(197, 160, 89, 0.15); color: var(--accent-gold-hover); border: 1px solid rgba(197, 160, 89, 0.35);">
+              VALIDITY: 1 YEAR (12 MONTHS)
+            </div>
+
+            <div class="pricing-amount-headline" style="color: var(--accent-gold-hover);">
+              ₹ 10,000 <span>/ year</span>
+            </div>
+            <div class="pricing-effective-note">(Effective ₹ 833 / Month — 2 Months Free!)</div>
+
+            <ul class="plan-features-list" style="font-size: 0.825rem; line-height: 1.5; margin-bottom: 1.5rem;">
+              <li><svg class="pricing-feature-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> <strong>All Silver Features Included</strong></li>
+              <li><svg class="pricing-feature-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Custom Studio Logo & Digital Signature Setup</li>
+              <li><svg class="pricing-feature-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Scope Master Global Clauses Library</li>
+              <li><svg class="pricing-feature-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Advanced 3D Scope Specification Master</li>
+              <li><svg class="pricing-feature-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Priority 24/7 Dedicated Support</li>
+            </ul>
+          </div>
+
+          <button class="btn btn-gold" style="width: 100%; justify-content: center; padding: 0.95rem; font-weight: 800; font-size: 0.9rem;" onclick="openSignupWithPlan('gold')">
+            <span>Buy Gold Plan (₹ 10,000)</span>
+          </button>
+        </div>
+
+        <!-- TIER 3: PLATINUM PLAN -->
+        <div class="pricing-luxury-card tier-platinum">
+          <div>
+            <div class="pricing-badge-pill badge-platinum-pill">10 YEARS FREEDOM • SAVE 60%</div>
+
+            <div class="pricing-plan-title" style="color: #0284C7;">Platinum Plan</div>
+            <div class="pricing-validity-tag" style="background: #E0F2FE; color: #0369A1; border: 1px solid #7DD3FC;">
+              VALIDITY: 10 YEARS (120 MONTHS)
+            </div>
+
+            <div class="pricing-amount-headline" style="color: #0284C7;">
+              ₹ 50,000 <span>/ 10 years</span>
+            </div>
+            <div class="pricing-effective-note" style="color: #0284C7;">(Effective Just ₹ 416 / Month — Save 60%!)</div>
+
+            <ul class="plan-features-list" style="font-size: 0.825rem; line-height: 1.5; margin-bottom: 1.5rem;">
+              <li><svg class="pricing-feature-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> <strong>10 Full Years of Zero-Renewal Freedom</strong></li>
+              <li><svg class="pricing-feature-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Multi-Device Studio Sync & Team Sharing</li>
+              <li><svg class="pricing-feature-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> 10-Year Cloud Database Vault & Backups</li>
+              <li><svg class="pricing-feature-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Scope Master + 18% GST Invoice Engine</li>
+              <li><svg class="pricing-feature-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Free Early Access to All Future Modules</li>
+            </ul>
+          </div>
+
+          <button class="btn btn-gold" style="width: 100%; justify-content: center; padding: 0.95rem; font-weight: 800; font-size: 0.9rem; background: linear-gradient(135deg, #0284C7 0%, #0EA5E9 100%); border-color: #0369A1;" onclick="openSignupWithPlan('platinum')">
+            <span>Buy 10-Year Platinum (₹ 50,000)</span>
+          </button>
+        </div>
+
+        <!-- TIER 4: DIAMOND ROYAL PLAN (LIFETIME VIP) -->
+        <div class="pricing-luxury-card tier-diamond">
+          <div>
+            <div class="pricing-badge-pill badge-diamond-pill">ROYAL VIP • OWN FOREVER</div>
+
+            <div class="pricing-plan-title" style="color: #7E22CE;">Diamond Royal Plan</div>
+            <div class="pricing-validity-tag" style="background: #FAF5FF; color: #6B21A8; border: 1px solid #D8B4FE;">
+              VALIDITY: LIFETIME ACCESS (FOREVER)
+            </div>
+
+            <div class="pricing-amount-headline" style="color: #7E22CE;">
+              ₹ 1,00,000 <span>/ lifetime</span>
+            </div>
+            <div class="pricing-effective-note" style="color: #7E22CE;">(One-Time Investment • Never Pay Again)</div>
+
+            <ul class="plan-features-list" style="font-size: 0.825rem; line-height: 1.5; margin-bottom: 1.5rem;">
+              <li><svg class="pricing-feature-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> <strong>Permanent Unlimited Lifetime Ownership</strong></li>
+              <li><svg class="pricing-feature-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> VIP Direct Developer WhatsApp Support Line</li>
+              <li><svg class="pricing-feature-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Unlimited Cloud Storage & Automated Backups</li>
+              <li><svg class="pricing-feature-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Custom Multi-Branch Studio Setup</li>
+              <li><svg class="pricing-feature-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Free Lifetime Upgrades to All Future AI Versions</li>
+            </ul>
+          </div>
+
+          <button class="btn btn-gold" style="width: 100%; justify-content: center; padding: 0.95rem; font-weight: 800; font-size: 0.9rem; background: linear-gradient(135deg, #7E22CE 0%, #9333EA 100%); border-color: #6B21A8;" onclick="openSignupWithPlan('diamond')">
+            <span>Get Diamond Lifetime (₹ 1,00,000)</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ ACCORDION SECTION -->
+    <section class="landing-section" id="faq" style="background: var(--bg-surface); border-top: 1px solid var(--border-light);">
+      <div class="section-head-center">
+        <span class="badge badge-gold" style="margin-bottom: 0.5rem;">FREQUENTLY ASKED QUESTIONS</span>
+        <h2>Everything You Need to Know</h2>
+        <p>Have questions about how Interior Automate transforms your interior design studio? Here are the answers.</p>
+      </div>
+
+      <div style="max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 1rem;">
+        <div class="faq-card" onclick="toggleFaqAccordion(this)">
+          <div class="faq-question">
+            <span>How fast can I generate a complete 3BHK interior quotation?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            With Interior Automate, you can generate a complete room-by-room quotation (Foyer, Living, Modular Kitchen, Master Bed, Wardrobes, False Ceiling, and Royale Paint) in <strong>less than 30 seconds</strong> using pre-built architectural templates or custom catalogs.
+          </div>
+        </div>
+
+        <div class="faq-card" onclick="toggleFaqAccordion(this)">
+          <div class="faq-question">
+            <span>Can I add my studio's company logo, seal, and digital signature?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            Yes, 100%! All exported PDF proposals, estimates, and payment milestone receipts are <strong>fully white-labeled</strong> with your studio's official brand logo, office address, GSTIN number, company seal, and digital author signature.
+          </div>
+        </div>
+
+        <div class="faq-card" onclick="toggleFaqAccordion(this)">
+          <div class="faq-question">
+            <span>How does the 18% GST (CGST + SGST) tax engine work?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            Inside the Quotation Builder, you can simply toggle the <strong>GST 18% (Tax Invoice Mode)</strong> switch. When enabled, it calculates 9% CGST and 9% SGST on the taxable scope and prints a formal tax breakdown on the client PDF. You can also keep it exempted (0%) for non-GST estimates.
+          </div>
+        </div>
+
+        <div class="faq-card" onclick="toggleFaqAccordion(this)">
+          <div class="faq-question">
+            <span>How do Scope of Work (Inclusions) & Exclusions (Don'ts) protect my studio?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            Our platform allows you to explicitly specify what is included (e.g. 3D renders, Marine ply, Gypsum ceiling, Paint) and what is excluded (e.g. RCC demolition, loose curtains/mattresses, white goods appliances, society NOC). This prints in a prominent 2-column format on the client proposal, eliminating contractual disputes.
+          </div>
+        </div>
+
+        <div class="faq-card" onclick="toggleFaqAccordion(this)">
+          <div class="faq-question">
+            <span>How do Milestone Payment tracking and WhatsApp reminders work?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            The platform automatically breaks down the total quote into 6 project milestone stages (15% Booking, 35% Carpentry, 25% Laminate, 15% Paint, 10% Handover). When a milestone is completed, you can send a polite stage payment reminder on WhatsApp with 1 click.
+          </div>
+        </div>
+
+        <div class="faq-card" onclick="toggleFaqAccordion(this)">
+          <div class="faq-question">
+            <span>Can multiple designers and site supervisors in my firm collaborate?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            Yes! Our Enterprise Agency plan supports multi-branch and team collaboration, allowing principal architects, senior designers, and project managers to manage multiple active residential and commercial sites seamlessly.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARCHITECTURAL CONTACT US SECTION -->
+    <section class="landing-section" id="contact" style="background: var(--bg-surface-elevated); border-top: 1px solid var(--border-light);">
+      <div class="section-head-center">
+        <span class="badge badge-gold" style="margin-bottom: 0.5rem;">GET IN TOUCH</span>
+        <h2>Request Studio Access & Connect with Our Team</h2>
+        <p>Ready to automate your interior design practice? Fill in your details below and our team will get in touch with you shortly.</p>
+      </div>
+
+      <div style="max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.3fr; gap: 2.5rem; align-items: start;">
+        <!-- CONTACT INFO CARD -->
+        <div class="dash-card" style="padding: 2.25rem;">
+          <span class="badge badge-gold" style="margin-bottom: 0.5rem;">OFFICIAL HELPDESK</span>
+          <h3 style="font-family: var(--font-serif); font-size: 1.6rem; color: var(--text-primary); margin-bottom: 0.75rem;">Interior Automate Suite</h3>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 2rem;">
+            Empowering architecture & interior design studios with intelligent quotation workflows, CRM pipelines, and automated client proposals.
+          </p>
+
+          <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+            <div style="display: flex; align-items: flex-start; gap: 0.85rem;">
+              <div style="width: 42px; height: 42px; border-radius: var(--radius-sm); background: var(--accent-gold-subtle); color: var(--accent-gold); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              </div>
+              <div>
+                <strong style="font-size: 0.875rem; color: var(--text-primary);">Phone & WhatsApp Support:</strong>
+                <div style="font-size: 0.95rem; font-weight: 800; color: var(--accent-gold); margin-top: 2px;">
+                  <a href="https://wa.me/918485929882" target="_blank" style="color: inherit; text-decoration: none;">+91 84859 29882</a>
+                </div>
+              </div>
+            </div>
+
+            <div style="display: flex; align-items: flex-start; gap: 0.85rem;">
+              <div style="width: 42px; height: 42px; border-radius: var(--radius-sm); background: var(--accent-gold-subtle); color: var(--accent-gold); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              </div>
+              <div>
+                <strong style="font-size: 0.875rem; color: var(--text-primary);">Official Email ID:</strong>
+                <div style="font-size: 0.9rem; font-weight: 700; color: var(--text-primary); margin-top: 2px;">
+                  <a href="mailto:digitalfenilpatel@gmail.com" style="color: inherit; text-decoration: none;">digitalfenilpatel@gmail.com</a>
+                </div>
+              </div>
+            </div>
+
+            <div style="display: flex; align-items: flex-start; gap: 0.85rem;">
+              <div style="width: 42px; height: 42px; border-radius: var(--radius-sm); background: rgba(16, 185, 129, 0.1); color: var(--accent-emerald); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              </div>
+              <div>
+                <strong style="font-size: 0.875rem; color: var(--text-primary);">Fast Response Time:</strong>
+                <div style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 2px;">Direct WhatsApp consultation within 15 minutes</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONTACT FORM -->
+        <div class="dash-card" style="padding: 2.25rem;">
+          <h3 style="font-family: var(--font-serif); font-size: 1.5rem; color: var(--text-primary); margin-bottom: 0.5rem;">Request Studio Access / Inquiry</h3>
+          <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 1.5rem;">Submit your details and our team will connect with you on WhatsApp with access details.</p>
+
+          <form onsubmit="handleContactFormSubmit(event)">
+            <div class="modal-form-grid">
+              <div class="form-group">
+                <label class="form-label">FULL NAME *</label>
+                <input type="text" id="contactName" class="form-control" placeholder="e.g. Fenil Patel" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">STUDIO / FIRM NAME *</label>
+                <input type="text" id="contactStudio" class="form-control" placeholder="e.g. Luxe Design Studio" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">EMAIL ADDRESS *</label>
+                <input type="email" id="contactEmail" class="form-control" placeholder="fenil@studio.com" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">PHONE / WHATSAPP NO. *</label>
+                <input type="tel" id="contactPhone" class="form-control" placeholder="+91 98765 43210" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">CITY / LOCATION *</label>
+                <input type="text" id="contactCity" class="form-control" placeholder="Ahmedabad / Mumbai / Surat" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">PRIMARY REQUIREMENT</label>
+                <select id="contactRequirement" class="form-control">
+                  <option value="Pro Studio License">Pro Studio Software License</option>
+                  <option value="Enterprise Multi-Branch">Enterprise Multi-Branch License</option>
+                  <option value="Custom Rate Master">Custom Rate Master Integration</option>
+                  <option value="General Inquiry">General Studio Inquiry</option>
+                </select>
+              </div>
+
+              <div class="form-group full-width">
+                <label class="form-label">MESSAGE / PROJECT SCOPE</label>
+                <textarea id="contactMessage" class="form-control" rows="3" placeholder="Tell us about your studio or specific requirements..."></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-gold" style="width: 100%; margin-top: 1.5rem; padding: 0.85rem; font-size: 0.9rem; font-weight: 800;">
+              <span>Submit Studio Request</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="saas-footer" id="saasLandingFooter">
+      <div class="footer-grid-4col" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 2rem; max-width: 1280px; margin: 0 auto 2.5rem auto;">
+        <!-- COL 1: BRAND OVERVIEW -->
+        <div>
+          <div class="brand-logo-wrap" style="margin-bottom: 1rem;">
+            <div class="brand-icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                <polyline points="2 17 12 22 22 17"></polyline>
+                <polyline points="2 12 12 17 22 12"></polyline>
+              </svg>
+            </div>
+            <div class="brand-title-text">
+              <span class="brand-name-main">Interior <span>Automate</span></span>
+              <span class="brand-tagline-sub">Studio Operating System</span>
+            </div>
+          </div>
+          <p style="font-size: 0.825rem; line-height: 1.6; margin-bottom: 1.25rem;" id="footerAboutText">
+            Interior Automate is a technology platform operated by <strong>Saniya Impex Solution</strong> and developed by <strong>FeSan InfoTech</strong>, providing digital tools and automation solutions for interior design professionals and businesses.
+          </p>
+          <div style="font-size: 0.825rem; line-height: 1.8;">
+            <div><strong>Operating Entity:</strong> <span style="color: var(--accent-gold); font-weight: 800;">Saniya Impex Solution</span></div>
+            <div><strong>Developer:</strong> <span style="color: var(--accent-gold); font-weight: 800;">FeSan InfoTech</span></div>
+            <div><strong>Phone / WhatsApp:</strong> <a href="https://wa.me/918485929882" target="_blank" style="color: var(--accent-gold); font-weight: 800; text-decoration: none;">+91 84859 29882</a></div>
+            <div><strong>Official Email:</strong> <a href="mailto:digitalfenilpatel@gmail.com" style="color: inherit; font-weight: 700; text-decoration: none;">digitalfenilpatel@gmail.com</a></div>
+          </div>
+        </div>
+
+        <!-- COL 2: PLATFORM SOLUTIONS & BHKs -->
+        <div>
+          <div class="footer-col-title">Solutions & BHKs</div>
+          <ul class="footer-links-list">
+            <li><a class="footer-link-item" href="/bhk-guide">1 BHK Starter Flat Package</a></li>
+            <li><a class="footer-link-item" href="/bhk-guide">2 BHK Modern Minimalist</a></li>
+            <li><a class="footer-link-item" href="/bhk-guide">3 BHK Luxury Residence</a></li>
+            <li><a class="footer-link-item" href="/bhk-guide">4 BHK Royal Penthouse</a></li>
+            <li><a class="footer-link-item" href="/bhk-guide">Heritage Bungalow & Villa</a></li>
+            <li><a class="footer-link-item" href="/pricing">SaaS Pricing & Plans</a></li>
+          </ul>
+        </div>
+
+        <!-- COL 3: STUDIO PORTALS & HELP -->
+        <div>
+          <div class="footer-col-title">Company & Portals</div>
+          <ul class="footer-links-list">
+            <li><a class="footer-link-item" href="/about">About Interior Automate</a></li>
+            <li><a class="footer-link-item" href="/contact">Contact Us (Get in Touch)</a></li>
+            <li><a class="footer-link-item" onclick="openLoginModal('user'); return false;">Studio Member Login</a></li>
+            <li><a class="footer-link-item" onclick="openSignupModal(); return false;">Register New Studio</a></li>
+            <li><a class="footer-link-item" href="/faq">Frequently Asked Questions</a></li>
+            <li><a class="footer-link-item" onclick="toggleTheme(); return false;">Toggle Light/Dark Mode</a></li>
+          </ul>
+        </div>
+
+        <!-- COL 4: LEGAL & POLICIES (RAZORPAY READY) -->
+        <div>
+          <div class="footer-col-title">Legal & Policies</div>
+          <ul class="footer-links-list">
+            <li><a class="footer-link-item" href="/privacy-policy">Privacy Policy</a></li>
+            <li><a class="footer-link-item" href="/terms-and-conditions">Terms & Conditions</a></li>
+            <li><a class="footer-link-item" href="/refund-policy">Refund & Cancellation Policy</a></li>
+            <li><a class="footer-link-item" href="/payment-policy">Payment & Subscription Policy</a></li>
+            <li><a class="footer-link-item" href="/shipping-policy">Shipping & Delivery Policy (Digital)</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- FOOTER BOTTOM BAR -->
+      <div class="footer-bottom-bar" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; border-top: 1px solid var(--border-light); padding-top: 1.5rem;">
+        <div>
+          <span>© 2026 Interior Automate Suite. All rights reserved.</span>
+          <span style="margin-left: 0.5rem; font-weight: 800; color: var(--accent-gold);">• Operated by Saniya Impex Solution</span>
+          <span style="margin-left: 0.5rem; font-weight: 800; color: var(--accent-gold);">• Developed by FeSan InfoTech</span>
+        </div>
+        <div style="display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap; font-size: 0.775rem;">
+          <span style="color: var(--accent-emerald); font-weight: 700;">● All Systems Operational</span>
+          <a class="footer-link-item" href="/privacy-policy">Privacy Policy</a>
+          <a class="footer-link-item" href="/terms-and-conditions">Terms & Conditions</a>
+          <a class="footer-link-item" href="/refund-policy">Refund Policy</a>
+          <a class="footer-link-item" href="/shipping-policy">Shipping Policy</a>
+          <a class="footer-link-item" href="/contact">Contact Us</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <div class="doc-modal-overlay" id="loginModal">
+    <div class="doc-modal-container" style="max-width: 440px;">
+      <div class="doc-modal-bar">
+        <div class="doc-modal-title"><span>PORTAL LOGIN</span></div>
+        <button class="close-btn" onclick="closeLoginModal()">&times;</button>
+      </div>
+
+      <div class="doc-modal-body">
+        <div style="margin-bottom: 1.5rem; text-align: center;">
+          <div style="font-family: var(--font-serif); font-size: 1.6rem; font-weight: 700; color: var(--text-primary);">Interior Automate</div>
+          <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.25rem;">Enter your registered studio email and password to access your workspace.</p>
+        </div>
+
+        <form onsubmit="handleAuthLogin(event)">
+          <div class="form-group" style="margin-bottom: 1.25rem;">
+            <label class="form-label">STUDIO EMAIL ADDRESS</label>
+            <input type="email" id="loginEmail" class="form-control" placeholder="name@yourstudio.com" required autocomplete="username">
+          </div>
+
+          <div class="form-group" style="margin-bottom: 1.75rem;">
+            <label class="form-label">PASSWORD</label>
+            <input type="password" id="loginPassword" class="form-control" placeholder="••••••••••••" required autocomplete="current-password">
+          </div>
+
+          <button type="submit" class="btn btn-gold" style="width: 100%; padding: 0.85rem; font-size: 0.9rem; font-weight: 800;">
+            <span>LOG IN TO PORTAL</span>
+          </button>
+        </form>
+
+        <div style="margin-top: 1.25rem; text-align: center; font-size: 0.8rem; border-top: 1px solid var(--border-light); padding-top: 1rem;">
+          <span style="color: var(--text-secondary);">Want to test first without payment?</span><br>
+          <a href="#" onclick="closeLoginModal(); openTrialModal(); return false;" style="color: var(--accent-gold); font-weight: 800; text-decoration: none; display: inline-block; margin-top: 0.35rem;">
+            🎁 Start 1-Quote Free Demo Workspace →
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-modal-overlay" id="signupModal">
+    <div class="doc-modal-container" style="max-width: 680px;">
+      <div class="doc-modal-bar">
+        <div class="doc-modal-title"><span>CREATE NEW STUDIO ACCOUNT</span></div>
+        <button class="close-btn" onclick="closeSignupModal()">&times;</button>
+      </div>
+
+      <div class="doc-modal-body" style="max-height: 85vh; overflow-y: auto;">
+        <div style="margin-bottom: 1.25rem;">
+          <div style="font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700; color: var(--text-primary);">Join Interior Automate</div>
+          <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.25rem;">
+            Provide your studio details, brand logo, and official signature. Your workspace will automatically configure with your company branding.
+          </p>
+        </div>
+
+        <form onsubmit="handleAuthSignup(event)">
+          <!-- SUBSCRIPTION PLAN SELECTOR -->
+          <div class="form-group full-width" style="background: var(--bg-surface-elevated); padding: 1.15rem; border-radius: var(--radius-sm); border: 2px solid var(--accent-gold-border); margin-bottom: 0.5rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem;">
+              <label class="form-label" style="font-weight: 800; color: var(--accent-gold-hover); margin-bottom: 0;">SELECT SUBSCRIPTION PLAN *</label>
+              <span style="font-size: 0.7rem; font-weight: 700; color: var(--accent-emerald);">🔒 Razorpay Gateway Verified</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 0.65rem; margin-top: 0.5rem;">
+              <!-- SILVER -->
+              <label style="background: #FFFFFF; border: 2px solid var(--accent-gold); border-radius: 6px; padding: 0.75rem; cursor: pointer; display: flex; flex-direction: column; gap: 0.15rem;" id="labelPlanSilver" onclick="updateSignupPlanSelection('silver')">
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                  <strong style="font-size: 0.8rem; color: #334155;">🥈 Silver</strong>
+                  <input type="radio" name="signupPlanRadio" id="radioPlanSilver" value="silver" checked onchange="updateSignupPlanSelection('silver')">
+                </div>
+                <div style="font-size: 1.05rem; font-weight: 800; color: #334155;">₹ 1,000 <span style="font-size: 0.65rem; color: #64748B;">/ mo</span></div>
+                <div style="font-size: 0.65rem; color: #64748B;">1 Month</div>
+              </label>
+
+              <!-- GOLD -->
+              <label style="background: #FFFDF7; border: 2px solid #CBD5E1; border-radius: 6px; padding: 0.75rem; cursor: pointer; display: flex; flex-direction: column; gap: 0.15rem;" id="labelPlanGold" onclick="updateSignupPlanSelection('gold')">
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                  <strong style="font-size: 0.8rem; color: #B48C36;">🥇 Gold</strong>
+                  <input type="radio" name="signupPlanRadio" id="radioPlanGold" value="gold" onchange="updateSignupPlanSelection('gold')">
+                </div>
+                <div style="font-size: 1.05rem; font-weight: 800; color: #B48C36;">₹ 10,000 <span style="font-size: 0.65rem; color: #64748B;">/ yr</span></div>
+                <div style="font-size: 0.65rem; color: #166534; font-weight: 700;">1 Year (Save 2k)</div>
+              </label>
+
+              <!-- PLATINUM -->
+              <label style="background: #F0F9FF; border: 2px solid #CBD5E1; border-radius: 6px; padding: 0.75rem; cursor: pointer; display: flex; flex-direction: column; gap: 0.15rem;" id="labelPlanPlatinum" onclick="updateSignupPlanSelection('platinum')">
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                  <strong style="font-size: 0.8rem; color: #0284C7;">💍 Platinum</strong>
+                  <input type="radio" name="signupPlanRadio" id="radioPlanPlatinum" value="platinum" onchange="updateSignupPlanSelection('platinum')">
+                </div>
+                <div style="font-size: 1.05rem; font-weight: 800; color: #0284C7;">₹ 50,000 <span style="font-size: 0.65rem; color: #64748B;">/ 10y</span></div>
+                <div style="font-size: 0.65rem; color: #0369A1; font-weight: 700;">10 Years Access</div>
+              </label>
+
+              <!-- DIAMOND -->
+              <label style="background: #FAF5FF; border: 2px solid #CBD5E1; border-radius: 6px; padding: 0.75rem; cursor: pointer; display: flex; flex-direction: column; gap: 0.15rem;" id="labelPlanDiamond" onclick="updateSignupPlanSelection('diamond')">
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                  <strong style="font-size: 0.8rem; color: #7E22CE;">💎 Diamond</strong>
+                  <input type="radio" name="signupPlanRadio" id="radioPlanDiamond" value="diamond" onchange="updateSignupPlanSelection('diamond')">
+                </div>
+                <div style="font-size: 1.05rem; font-weight: 800; color: #7E22CE;">₹ 1,00,000</div>
+                <div style="font-size: 0.65rem; color: #7E22CE; font-weight: 700;">Lifetime VIP</div>
+              </label>
+            </div>
+
+
+          </div>
+
+          <div class="modal-form-grid">
+            <div class="form-group">
+              <label class="form-label">PRIMARY OWNER / DESIGNER NAME *</label>
+              <input type="text" id="signupName" class="form-control" placeholder="e.g. Fenil Patel" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">STUDIO / COMPANY NAME *</label>
+              <input type="text" id="signupStudio" class="form-control" placeholder="e.g. Luxe Design Studio" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">STUDIO TAGLINE / SUBTITLE *</label>
+              <input type="text" id="signupTagline" class="form-control" placeholder="e.g. Architectural Interior Design" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">OFFICIAL PHONE / WHATSAPP *</label>
+              <input type="tel" id="signupPhone" class="form-control" placeholder="+91 98765 43210" required>
+            </div>
+
+            <div class="form-group full-width">
+              <label class="form-label">OFFICIAL STUDIO EMAIL ADDRESS *</label>
+              <input type="email" id="signupEmail" class="form-control" placeholder="contact@yourstudio.com" required>
+            </div>
+
+            <div class="form-group full-width">
+              <label class="form-label">STUDIO OFFICE ADDRESS *</label>
+              <input type="text" id="signupAddress" class="form-control" placeholder="e.g. 402 Luxury Heights, SG Highway" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">CITY / LOCATION *</label>
+              <input type="text" id="signupCity" class="form-control" placeholder="Ahmedabad" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">GSTIN / TAX ID (OPTIONAL)</label>
+              <input type="text" id="signupGST" class="form-control" placeholder="24AAAAA0000A1Z5">
+            </div>
+
+            <!-- LOGO UPLOAD & PREVIEW -->
+            <div class="form-group full-width" style="background: var(--bg-surface-elevated); padding: 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border-light);">
+              <label class="form-label">🖼️ STUDIO BRAND LOGO (UPLOAD FILE)</label>
+              <input type="file" id="signupLogoFile" accept="image/*" class="form-control" style="padding: 0.4rem;" onchange="handleSignupLogoUpload(event)">
+              <div id="signupLogoPreviewBox" style="margin-top: 0.5rem; height: 50px; background: #FFFFFF; border: 1px dashed var(--border-medium); border-radius: 4px; display: flex; align-items: center; justify-content: center; overflow: hidden;">
+                <span id="signupLogoPlaceholderText" style="font-size: 0.75rem; color: var(--text-muted);">Brand Logo Preview (Optional — default icon applied if skipped)</span>
+                <img id="signupLogoPreviewImg" src="" alt="Studio Logo Preview" style="display: none; max-height: 44px; max-width: 100%; object-fit: contain;">
+              </div>
+            </div>
+
+            <!-- DIGITAL SIGNATURE: DRAW OR UPLOAD IMAGE / PDF -->
+            <div class="form-group full-width" style="background: var(--bg-surface-elevated); padding: 1.25rem; border-radius: var(--radius-sm); border: 1px solid var(--border-light);">
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
+                <label class="form-label" style="margin-bottom: 0;">✍️ AUTHORIZED DIGITAL SIGNATURE / SEAL</label>
+                <div style="display: flex; gap: 0.5rem;">
+                  <button type="button" class="btn btn-xs btn-gold" id="signupSigTabDraw" onclick="switchSignupSigMode('draw')">🖊️ Draw on Pad</button>
+                  <button type="button" class="btn btn-xs btn-outline" id="signupSigTabUpload" onclick="switchSignupSigMode('upload')">📁 Upload Image / PDF</button>
+                </div>
+              </div>
+
+              <!-- MODE 1: DRAW CANVAS -->
+              <div id="signupSigDrawWrap">
+                <div style="border: 1px solid #CBD5E1; border-radius: 4px; overflow: hidden; background: #FFFFFF;">
+                  <canvas id="signupSigCanvas" width="580" height="100" style="width: 100%; height: 100px; display: block; cursor: crosshair; touch-action: none;"></canvas>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.4rem;">
+                  <button type="button" class="btn btn-outline btn-xs" onclick="clearSignupSigCanvas()">🧹 Clear Signature Pad</button>
+                  <span style="font-size: 0.725rem; color: var(--text-muted);">Sign with mouse, stylus, or finger</span>
+                </div>
+              </div>
+
+              <!-- MODE 2: FILE UPLOAD (IMAGE OR PDF) -->
+              <div id="signupSigUploadWrap" style="display: none;">
+                <input type="file" id="signupSigFile" accept="image/*,.pdf,application/pdf" class="form-control" style="padding: 0.45rem;" onchange="handleSignupSigFileUpload(event)">
+                <div id="signupSigFilePreviewBox" style="margin-top: 0.5rem; padding: 0.75rem; background: #FFFFFF; border: 1px dashed var(--border-medium); border-radius: 4px; text-align: center;">
+                  <span id="signupSigFilePlaceholder" style="font-size: 0.75rem; color: var(--text-muted);">Supports PNG, JPG, JPEG or Official PDF Document Signature</span>
+                  <img id="signupSigFilePreviewImg" src="" alt="Signature Preview" style="display: none; max-height: 55px; max-width: 100%; object-fit: contain; margin: 0 auto;">
+                  <div id="signupSigPdfBadge" style="display: none; font-size: 0.8rem; font-weight: 700; color: #166534; background: #F0FDF4; padding: 0.4rem 0.75rem; border-radius: 4px; border: 1px solid #BBF7D0;">
+                    📄 PDF Signature File Attached & Verified
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group full-width">
+              <label class="form-label">CREATE ACCOUNT PASSWORD *</label>
+              <input type="password" id="signupPassword" class="form-control" placeholder="Minimum 6 characters" required minlength="6">
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-gold" id="signupSubmitBtn" style="width: 100%; margin-top: 1.5rem; padding: 0.95rem; font-size: 0.95rem; font-weight: 800;">
+            <span id="signupBtnText">💳 PAY ₹ 1,000 VIA RAZORPAY & ACTIVATE STUDIO</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-modal-overlay" id="trialModal">
+    <div class="doc-modal-container" style="max-width: 520px;">
+      <div class="doc-modal-bar">
+        <div class="doc-modal-title"><span>⚡ START 1-QUOTE FREE STUDIO TRIAL</span></div>
+        <button class="close-btn" onclick="closeTrialModal()">&times;</button>
+      </div>
+      <div class="doc-modal-body">
+        <div style="background: rgba(197, 160, 89, 0.1); border: 1px solid var(--accent-gold-border); border-radius: var(--radius-md); padding: 1rem; margin-bottom: 1.25rem;">
+          <div style="font-size: 0.85rem; font-weight: 800; color: var(--accent-gold-hover); margin-bottom: 0.25rem;">🎁 Instant Free Trial Account</div>
+          <div style="font-size: 0.775rem; color: var(--text-secondary); line-height: 1.4;">
+            Get immediate zero-setup access with <strong>1 Full Architectural Quotation</strong> included. Test 3D items, rooms, discounts, and high-res PDF generation!
+          </div>
+        </div>
+
+        <form onsubmit="handleTrialSignup(event)">
+          <div class="modal-form-grid">
+            <div class="form-group full-width">
+              <label class="form-label">YOUR INTERIOR STUDIO / BRAND NAME</label>
+              <input type="text" id="trialStudioName" class="form-control" placeholder="e.g. Zen Design Studio" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">DESIGNER / OWNER NAME</label>
+              <input type="text" id="trialOwnerName" class="form-control" placeholder="e.g. Rahul Patel" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">OFFICIAL EMAIL ADDRESS</label>
+              <input type="email" id="trialEmail" class="form-control" placeholder="rahul@zenstudio.in" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">PHONE / WHATSAPP NUMBER</label>
+              <input type="tel" id="trialPhone" class="form-control" placeholder="+91 98765 00000" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">CREATE PASSWORD</label>
+              <input type="password" id="trialPassword" class="form-control" placeholder="••••••••" required>
+            </div>
+          </div>
+          <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 1.5rem;">
+            <button type="button" class="btn btn-outline" onclick="closeTrialModal()">CANCEL</button>
+            <button type="submit" class="btn btn-gold">🚀 LAUNCH FREE TRIAL WORKSPACE</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+
+
+  <script src="/landing.min.js?v=3.2" defer></script>
+</body>
+</html>
